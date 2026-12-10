@@ -455,4 +455,4 @@ Trust failed to develop between the original team lead and the CEO, and between 
 
 We need to respect each other's expertise. Developers must understand business needs, and the CEO must incorporate developers' technical judgment and verification results into decisions. A working partnership cannot be built by one side alone.
 
-Next: [Understanding AI Coding (2): Challenges and Development Strategies]({% post_url 2026-11-18-ai-coding-part2-en %})
+Next: [Why AI Coding Is Hard and How to Approach It]({% post_url 2026-11-18-ai-coding-part2-en %})

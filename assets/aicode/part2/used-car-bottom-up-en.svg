@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="704" height="572" viewBox="0 0 640 520"
+     role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">From a database schema to a used-car listing API</title>
+  <desc id="desc">The arrows on the left show the build order. First, cars.owner_id references users.id. Next, the service calls the repository, which joins the two tables and reads the owner’s name. The GET /cars endpoint returns an Avante and its owner, Min-su Kim.</desc>
+  <defs>
+    <style>
+      svg { font-family: Arial, Helvetica, sans-serif; fill: #203748; }
+      .stage { font-size: 27px; font-weight: 700; }
+      .note { font-size: 19px; fill: #435e6b; }
+      .field { font-size: 21px; }
+      .value { font-size: 24px; font-weight: 600; }
+      .code { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+      .key { fill: #20685a; font-weight: 700; }
+      .step { font-size: 21px; font-weight: 700; fill: white; text-anchor: middle; }
+      .rule { fill: none; stroke: #c4d2d6; stroke-width: 1.4; }
+      .arrow { fill: none; stroke: #337d70; stroke-width: 2.5; stroke-linecap: round; }
+    </style>
+    <marker id="arrowhead" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12"
+            refX="10" refY="6" orient="auto">
+      <path d="M2 1 L10 6 L2 11" fill="none" stroke="#337d70" stroke-width="2.5" stroke-linejoin="round"/>
+    </marker>
+    <clipPath id="response"><rect x="68" y="65" width="548" height="92" rx="9"/></clipPath>
+    <clipPath id="cars"><rect x="68" y="346" width="284" height="128" rx="9"/></clipPath>
+    <clipPath id="users"><rect x="416" y="346" width="200" height="128" rx="9"/></clipPath>
+  </defs>
+
+  <rect width="640" height="520" fill="#fff"/>
+
+  <!-- The arrows show development order, from the schema up to the endpoint. -->
+  <g class="arrow" marker-end="url(#arrowhead)">
+    <path d="M32 318 V226"/>
+    <path d="M32 178 V68"/>
+  </g>
+
+  <!-- 1. The two highlighted fields share the example owner ID. -->
+  <g transform="translate(0 20)">
+    <circle cx="32" cy="319" r="16" fill="#337d70"/>
+    <text x="32" y="326" class="step">1</text>
+    <text x="68" y="328" class="stage">Database schema</text>
+    <text x="32" y="359" class="note" text-anchor="middle">Build<tspan x="32" dy="24">order</tspan></text>
+    <g clip-path="url(#cars)">
+      <rect x="68" y="346" width="284" height="44" fill="#edf2f4"/>
+      <rect x="232" y="390" width="120" height="84" fill="#e6f3ed"/>
+    </g>
+    <g clip-path="url(#users)">
+      <rect x="416" y="346" width="200" height="44" fill="#edf2f4"/>
+      <rect x="416" y="390" width="69" height="84" fill="#e6f3ed"/>
+    </g>
+    <g class="rule">
+      <rect x="68" y="346" width="284" height="128" rx="9"/>
+      <rect x="416" y="346" width="200" height="128" rx="9"/>
+      <path d="M68 390 H352 M68 429 H352 M119 390 V474 M232 390 V474
+               M416 390 H616 M416 429 H616 M485 390 V474"/>
+    </g>
+    <text x="84" y="377" class="stage code">cars</text>
+    <text x="432" y="377" class="stage code">users</text>
+    <g text-anchor="middle">
+      <g class="field code">
+        <text x="94" y="416">id</text>
+        <text x="175" y="416">model</text>
+        <text x="292" y="416" class="key">owner_id</text>
+        <text x="451" y="416" class="key">id</text>
+        <text x="551" y="416">name</text>
+      </g>
+      <g class="value">
+        <text x="94" y="460">1</text>
+        <text x="175" y="460">Avante</text>
+        <text x="292" y="460" class="key">7</text>
+        <text x="451" y="460" class="key">7</text>
+        <text x="551" y="460" font-size="20">Min-su Kim</text>
+      </g>
+      <text x="384" y="437" class="note">ref.</text>
+    </g>
+    <path d="M353 450 H412" class="arrow" marker-end="url(#arrowhead)"/>
+  </g>
+
+  <!-- 2. The service calls the repository to read the list data. -->
+  <circle cx="32" cy="199" r="16" fill="#337d70"/>
+  <text x="32" y="206" class="step">2</text>
+  <text x="68" y="208" class="stage">Backend lookup</text>
+  <text x="616" y="207" class="note" text-anchor="end">Include the owner’s name</text>
+  <g fill="#f1f7f4" stroke="#abccc2" stroke-width="1.4">
+    <rect x="68" y="226" width="214" height="74" rx="9"/>
+    <rect x="360" y="226" width="256" height="74" rx="9"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="175" y="255" class="code key" font-size="23">Service</text>
+    <text x="175" y="284" class="note">Build the car list</text>
+    <text x="488" y="255" class="code key" font-size="23">Repository</text>
+    <text x="488" y="284" class="note">Read cars and owners</text>
+    <text x="321" y="254" class="note">calls</text>
+  </g>
+  <path d="M287 269 H354" class="arrow" marker-end="url(#arrowhead)"/>
+
+  <!-- 3. One sample row in the list response. -->
+  <circle cx="32" cy="41" r="16" fill="#337d70"/>
+  <text x="32" y="48" class="step">3</text>
+  <text x="68" y="50" class="stage code">GET /cars</text>
+  <text x="616" y="49" class="note" text-anchor="end">Sample listing response</text>
+  <g clip-path="url(#response)">
+    <rect x="68" y="65" width="548" height="42" fill="#e6f3ed"/>
+  </g>
+  <g class="rule">
+    <rect x="68" y="65" width="548" height="92" rx="9"/>
+    <path d="M68 107 H616 M188 65 V157 M401 65 V157"/>
+  </g>
+  <g text-anchor="middle">
+    <g class="field">
+      <text x="128" y="93">Car ID</text>
+      <text x="295" y="93">Model</text>
+      <text x="509" y="93">Owner</text>
+    </g>
+    <g class="value">
+      <text x="128" y="141">1</text>
+      <text x="295" y="141">Avante</text>
+      <text x="509" y="141">Min-su Kim</text>
+    </g>
+  </g>
+</svg>

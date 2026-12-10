@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="384" viewBox="0 0 600 320"
+     role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">Five sales ledgers, one payment list</title>
+  <desc id="desc">Admission tickets, merchandise and catalogs, third-party orders, memberships, and exhibition tours each have their own ledger. When staff open the box office payment list, a ticket purchase and a catalog purchase appear together.</desc>
+  <defs>
+    <style>
+      svg { font-family: Arial, Helvetica, sans-serif; fill: #203748; }
+      .heading { font-size: 24px; font-weight: 700; }
+      .ledger-name { font-size: 20px; font-weight: 600; }
+      .connector { fill: none; stroke: #337d70; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+      .action { fill: #28695d; font-size: 18px; font-weight: 600; text-anchor: middle; }
+      .purchase { font-size: 19px; }
+    </style>
+    <g id="ledger">
+      <rect width="210" height="42" rx="5" fill="#f2f6f6" stroke="#9cafb6" stroke-width="1.5"/>
+      <path d="M18 1 V41" stroke="#b7c7cb" stroke-width="1.5"/>
+      <path d="M-2 12 H7 M-2 30 H7" fill="none" stroke="#627c87" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <g id="receipt" fill="none" stroke="#467266" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M1 1 H17 V23 L13 20 9 23 5 20 1 23 Z"/>
+      <path d="M5 7 H13 M5 12 H11"/>
+    </g>
+    <clipPath id="screen"><rect x="376" y="86" width="212" height="180" rx="9"/></clipPath>
+  </defs>
+
+  <rect width="600" height="320" fill="#fff"/>
+  <text x="12" y="31" class="heading">Ledgers by sale type</text>
+
+  <g class="connector">
+    <path d="M222 68 H237 Q245 68 245 76 V276 Q245 284 237 284 H222"/>
+    <path d="M222 122 H245 M222 230 H245 M222 176 H369"/>
+    <path d="M360 169 L369 176 360 183"/>
+  </g>
+  <circle cx="245" cy="176" r="3.7" fill="#337d70"/>
+  <text x="307" y="140" class="action">When the<tspan x="307" dy="21">list opens</tspan></text>
+
+  <g class="ledger-name">
+    <g transform="translate(12 47)">
+      <use href="#ledger"/><text x="30" y="29">Admission tickets</text>
+    </g>
+    <g transform="translate(12 101)">
+      <use href="#ledger"/><text x="30" y="29">Merch &amp; catalogs</text>
+    </g>
+    <g transform="translate(12 155)">
+      <use href="#ledger"/><text x="30" y="29">Third-party orders</text>
+    </g>
+    <g transform="translate(12 209)">
+      <use href="#ledger"/><text x="30" y="29">Memberships</text>
+    </g>
+    <g transform="translate(12 263)">
+      <use href="#ledger"/><text x="30" y="29">Exhibition tours</text>
+    </g>
+  </g>
+
+  <g clip-path="url(#screen)">
+    <rect x="376" y="86" width="212" height="180" fill="#fff"/>
+    <rect x="376" y="86" width="212" height="48" fill="#28695d"/>
+  </g>
+  <rect x="376" y="86" width="212" height="180" rx="9" fill="none" stroke="#56887c" stroke-width="1.8"/>
+  <text x="482" y="117" text-anchor="middle" font-size="20" font-weight="700" fill="#fff">Box office payments</text>
+  <path d="M390 184 H574 M390 234 H574" fill="none" stroke="#d4dfdc" stroke-width="1.5"/>
+  <use href="#receipt" x="394" y="147"/>
+  <use href="#receipt" x="394" y="197"/>
+  <g class="purchase">
+    <text x="425" y="167">Ticket purchase</text>
+    <text x="425" y="217">Catalog purchase</text>
+  </g>
+  <g fill="#728980">
+    <circle cx="473" cy="250" r="2.2"/>
+    <circle cx="482" cy="250" r="2.2"/>
+    <circle cx="491" cy="250" r="2.2"/>
+  </g>
+</svg>

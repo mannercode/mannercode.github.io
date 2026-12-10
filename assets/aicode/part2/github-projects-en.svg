@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="564" viewBox="0 0 750 470"
+     role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">The project’s GitHub Projects board, translated into English</title>
+  <desc id="desc">Nine cards from the original screenshot appear under their original statuses, with their issue numbers and labels. The full board shows 16 Todo, 11 In progress, and 42 Done. The museum name was redacted in the screenshot.</desc>
+  <defs>
+    <style>
+      svg { font-family: Arial, Helvetica, sans-serif; fill: #202830; }
+      .column { font-size: 22px; font-weight: 700; }
+      .count { font-size: 17px; font-weight: 600; fill: #576675; text-anchor: end; }
+      .issue { font-size: 15px; fill: #52606d; }
+      .summary { font-size: 17px; font-weight: 500; }
+      .tag { font-size: 14px; font-weight: 700; text-anchor: middle; }
+    </style>
+    <g id="card"><rect width="228" height="128" rx="7" fill="#fff" stroke="#c2cbd3"/></g>
+  </defs>
+  <rect width="750" height="470" fill="#fff"/>
+  <g>
+    <g transform="translate(6 6)">
+      <rect width="242" height="458" rx="9" fill="#f6f8fa" stroke="#c8d0d8"/>
+      <circle cx="18" cy="25" r="7.5" fill="none" stroke="#22863a" stroke-width="2.6"/>
+      <text x="34" y="32" class="column">Todo</text>
+      <text x="225" y="31" class="count">16</text>
+      <g transform="translate(7 49)">
+        <use href="#card"/>
+        <text x="12" y="22" class="issue">superman #21</text>
+        <text x="12" y="47" class="summary">AI work guidelines</text>
+        <g transform="translate(12 98)">
+          <rect width="84" height="22" rx="11" fill="#1b762e"/>
+          <text x="42" y="16" class="tag" fill="#fff">Must read</text>
+        </g>
+      </g>
+      <g transform="translate(7 185)">
+        <use href="#card"/>
+        <text x="12" y="22" class="issue">superman #359</text>
+        <text x="12" y="47" class="summary">Send QR tickets</text>
+        <g transform="translate(12 98)">
+          <rect width="78" height="22" rx="11" fill="#ffcf38"/>
+          <text x="39" y="16" class="tag" fill="#302600">Question</text>
+        </g>
+        <g transform="translate(96 98)">
+          <rect width="49" height="22" rx="11" fill="#ffebe9"/>
+          <text x="24.5" y="16" class="tag" fill="#a52525">High</text>
+        </g>
+      </g>
+      <g transform="translate(7 321)">
+        <use href="#card"/>
+        <text x="12" y="22" class="issue">superman #329</text>
+        <text x="12" y="47" class="summary">Storefront errors missing<tspan x="12" dy="21">from Sentry. Investigate</tspan><tspan x="12" dy="21">using EC2 logs.</tspan></text>
+        <g transform="translate(12 98)">
+          <rect width="78" height="22" rx="11" fill="#ffcf38"/>
+          <text x="39" y="16" class="tag" fill="#302600">Question</text>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(254 6)">
+      <rect width="242" height="458" rx="9" fill="#f6f8fa" stroke="#c8d0d8"/>
+      <circle cx="18" cy="25" r="7.5" fill="none" stroke="#bc4c00" stroke-width="2.6"/>
+      <text x="34" y="32" class="column">In progress</text>
+      <text x="225" y="31" class="count">11</text>
+      <g transform="translate(7 49)">
+        <use href="#card"/>
+        <text x="12" y="22" class="issue">superman #17</text>
+        <text x="12" y="47" class="summary">Passwords and<tspan x="12" dy="21">related notes</tspan></text>
+        <g transform="translate(12 98)">
+          <rect width="88" height="22" rx="11" fill="#1b762e"/>
+          <text x="44" y="16" class="tag" fill="#fff">Reference</text>
+        </g>
+      </g>
+      <g transform="translate(7 185)">
+        <use href="#card"/>
+        <text x="12" y="22" class="issue">pointman #10</text>
+        <text x="12" y="47" class="summary">Quick sign-in fails</text>
+        <g transform="translate(12 98)">
+          <rect width="49" height="22" rx="11" fill="#ffebe9"/>
+          <text x="24.5" y="16" class="tag" fill="#a52525">High</text>
+        </g>
+      </g>
+      <g transform="translate(7 321)">
+        <use href="#card"/>
+        <text x="12" y="22" class="issue">superman #320</text>
+        <text x="12" y="47" class="summary">Automatically sync<tspan x="12" dy="21">payment data from</tspan><tspan x="12" dy="21">external channels</tspan></text>
+        <g transform="translate(12 98)">
+          <rect width="49" height="22" rx="11" fill="#ffebe9"/>
+          <text x="24.5" y="16" class="tag" fill="#a52525">High</text>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(502 6)">
+      <rect width="242" height="458" rx="9" fill="#f6f8fa" stroke="#c8d0d8"/>
+      <circle cx="18" cy="25" r="7.5" fill="none" stroke="#57606a" stroke-width="2.6"/>
+      <text x="34" y="32" class="column">Done</text>
+      <text x="225" y="31" class="count">42</text>
+      <g transform="translate(7 49)">
+        <use href="#card"/>
+        <text x="12" y="22" class="issue">superman #68</text>
+        <text x="12" y="47" class="summary">Two prereg migrations<tspan x="12" dy="21">were skipped in the</tspan><tspan x="12" dy="21">cloud database (#44)</tspan></text>
+        <g transform="translate(12 98)">
+          <rect width="44" height="22" rx="11" fill="#ffe3e3"/>
+          <text x="22" y="16" class="tag" fill="#a52525">Bug</text>
+        </g>
+      </g>
+      <g transform="translate(7 185)">
+        <use href="#card"/>
+        <text x="12" y="22" class="issue">superman #354</text>
+        <text x="12" y="47" class="summary">Update QR verification<tspan x="12" dy="21">in the Android app</tspan></text>
+        <g transform="translate(12 98)">
+          <rect width="64" height="22" rx="11" fill="#ffeff7"/>
+          <text x="32" y="16" class="tag" fill="#982662">Urgent</text>
+        </g>
+      </g>
+      <g transform="translate(7 321)">
+        <use href="#card"/>
+        <text x="12" y="22" class="issue">superman #313</text>
+        <text x="12" y="47" class="summary">Background research for<tspan x="12" dy="21">the [redacted] museum</tspan></text>
+        <g transform="translate(12 98)">
+          <rect width="49" height="22" rx="11" fill="#ffebe9"/>
+          <text x="24.5" y="16" class="tag" fill="#a52525">High</text>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

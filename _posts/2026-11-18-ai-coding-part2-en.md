@@ -1,85 +1,145 @@
 ---
 layout: post
-title: "Understanding AI Coding (2): Challenges and Development Strategies"
+title: "Why AI Coding Is Hard and How to Approach It"
 date: 2026-11-18 00:00:00 +0900
 lang: en
-description: "Larger projects and a changing role for developers: thoughts on design, testing, task management, and learning, drawn from eight months of AI coding."
+description: "A developer’s experience with AI coding, from designing work and writing tests to sharing responsibility and launching a ticketing service."
 translation_key: ai-coding-part2
 ---
 
 ## Introduction
 
-In [Part 1]({% post_url 2026-09-20-ai-coding-part1-en %}), I looked back on eight months of AI coding. This article draws on that experience to discuss its difficulties and strategies for development.
+AI has changed how I develop software. I used to write the code and ask AI to review it. Now AI implements the feature and I review what it built.
 
-Imagine arriving at work one day to find that every employee has gained a hundred teammates who can plan products, design, and develop software.
+Some people welcome the change. They’ve started projects they used to only think about. Some people with no development background even build and run services on their own.
 
-Product planners can now use AI to implement their ideas without waiting for developers. Building an entire complex service may be difficult, but creating a frontend mockup that demonstrates screens and user flows is well within reach.
+Other developers tell me AI is ruining their projects. They ask for one feature and get a pile of unnecessary code along with it. By the time they’ve worked out what to keep and what to throw away, they could have written it themselves.
 
-As screens become faster to build, developers face more pressure to implement the backend quickly.
+How much to hand over to AI depends on the project. A team without a developer might have AI do everything from design to implementation. Even with a few technical shortcomings, that can be a good choice if it serves the project’s purpose.
 
-Fortunately, developers have also gained a hundred teammates. Unfortunately, dividing work among them and verifying the results is difficult.
+Here I want to look at projects that do have a developer. What work should we give AI, and how should we give it that work?
 
-## 1. Why Is Delegating to AI Difficult?
+## 1. What It Takes to Code with AI
 
-With AI handling implementation, one developer can take on more work across a broader scope. Developers spend more time setting goals, dividing work among AI agents, and verifying and integrating the results. They have suddenly gained considerable power, but may not yet be comfortable with their new role.
+In sheer implementation speed, AI can keep pace with a team of ten or more developers. If features arrive that quickly, what skills and experience does the developer need?
 
-### 1.1. Limited Experience Writing Tests
+I’d start with three.
 
-Even if AI implements quickly, slow verification makes it difficult to accelerate development. Developers can only check so many results individually, which makes test automation important.
+### 1.1. Top-Down Development
 
-Tests are the goals of the work we delegate to AI. When delegating backend implementation, we should therefore use TDD: define the behavior and expected results through tests first. Without verification criteria established in advance, AI may verify its work in the wrong way.
+#### One Developer at the Next Desk
 
-But writing tests before implementation is not easy. Developers accustomed to working out behavior as they code may find it unfamiliar to define input conditions and expected results first and express them as tests.
+Imagine a small startup with one developer and one product planner building a used-car marketplace. What does the developer do first?
 
-Deciding what to test and how much to test also requires experience. Some developers think every internal function needs a unit test. When tests depend too heavily on internal implementation, restructuring the implementation also requires changing tests, even though externally visible behavior has not changed.
+Some developers would start with the database schema. They create a `cars` table with columns for the data they expect to need. Since users will have accounts, they also create a `users` table and make `cars.owner_id` reference `users.id`.
 
-Developers must also review AI-written tests to make sure they actually verify the requirements. AI sometimes writes many unnecessary or duplicate tests. As they accumulate, verification takes longer and development slows down.
+While building the listings screen, the developer asks the planner at the next desk whether it only needs to show details about the cars. The planner asks to see the owner’s name as well. The developer joins the two tables and implements `GET /cars`. Starting with the database and building the listing API on top of it is one example of bottom-up development.
 
-### 1.2. Unfamiliarity with Top-Down Development
+This works well enough on a small project where the two can talk whenever they need to. They can build quickly and settle questions about the requirements as they go.
 
-Sometimes we implement a feature by first creating database tables, then writing code to read and write data, and finally adding APIs. We work out the behavior and overall structure as we code. This is an example of bottom-up development, starting from implementation details.
+![Implementation proceeds upward from the database schema through the backend lookup to GET /cars. The service calls the repository to retrieve cars and their owners.]({{ '/assets/aicode/part2/used-car-bottom-up-en.svg' | relative_url }})
 
-If you have designed this way, you may find it difficult to make a task's goal concrete before delegating implementation to AI. Ask only “Implement product search,” for example, and AI will choose the search conditions, response format, and internal structure itself. If its decisions differ from your intentions, you will inspect the result, revise the instructions, and assign the same task repeatedly.
+#### Ten Developers Working a Different Shift
 
-Reducing that rework requires top-down development: begin with requirements, define behavior and structure, and turn them into concrete implementation tasks. Use UML or similar tools to organize component responsibilities and interfaces, then set the task's goal and verification criteria before delegating implementation.
+Now imagine ten developers sharing the work on the same marketplace. Their shift starts after the person designing the system has gone home.
 
-This kind of design is not easy. Choosing an appropriate architecture and maintaining a suitable structure as features grow and requirements change requires flexible thinking: applying design principles to the situation at hand.
+If a developer asks, “Should the listing show the owner’s name too?”, the answer won’t come until the next day. Waiting whenever a requirement is unclear or conflicts with existing code holds up the work. Guessing can mean doing it twice.
 
-If you have understood and verified behavior by reading implementation code, delegating implementation based on designs and tests can feel unsettling. It is like navigating a submarine without seeing outside, relying on instruments and detection equipment.
+Before handing out the work, the designer talks to the planner about how searching for a car or buying one should work. The designer then specifies the APIs and libraries the developers will need.
 
-Developers now need to become designers. A deep understanding of design patterns and architecture, together with experience applying them in actual projects, has become more important than ever.
+Working from requirements through design to implementation is top-down development.
 
-![With a blueprint, AI builds the intended house. Asked only to build a house, it produces an eccentric structure and asks, “Like this?”]({{ '/assets/aicode/part2/house-blueprint-ai-delegation.png' | relative_url }})
+#### The Developer Becomes the Designer
 
-*The Korean speech bubbles read: “Build it according to this design” in the upper scene; “Build me a house” and “Like this?” in the lower scene.*
+In this example, you’re the designer. The ten developers taking on the work are AI agents.
 
-AI can produce an initial design. But the developer must make the final review and refine it to fit the requirements and project.
+To give AI that much work and make good use of it, you need to be a capable designer. If you’re used to building from the bottom up and suddenly find yourself in charge of design, it’s understandable that AI coding feels hard.
 
-### 1.3. Projects Grow Quickly
+One thing that helps is to let AI draft a design for you to review. Making requirements concrete on a blank page can be surprisingly hard. It’s usually easier to read a draft and change it.
 
-In a small project, we could compensate for weak design or missing automated tests by inspecting and running the code ourselves. But when AI coding makes a project grow quickly, checking code one piece at a time and keeping all the work in our heads becomes difficult to sustain.
+I describe the top-down approach in more detail in [Backend Service Analysis and Design]({% post_url 2025-04-01-backend-design-1-en %}).
 
-As features increase, so do dependencies on one another's data and behavior. Without experience working at that scale, it is easy to miss the point when refactoring is needed. Adding features without reorganizing the structure can rapidly increase complexity. If further features are built on unfinished ones, completing a single feature may eventually require changes to several others.
+### 1.2. Test Automation
 
-Without experiencing the benefits of test automation, it is easy to postpone writing tests under a busy schedule, even while recognizing their value. That experience matters more as projects grow. Having caught errors early with tests and safely modified existing features helps you decide how to divide time between implementation and verification.
+#### When Developers Check Their Own Work
 
-There are also more tasks to manage. Delegating to several AI agents at once makes it more complicated to define scope, set priorities, and track progress. Without an organized record of task status and history, follow-up work can be missed, or important tasks can be displaced by whatever appears next. Other team members also struggle to see what is complete and what remains.
+Picture the small startup with one developer building a used-car marketplace.
 
-The faster AI completes tasks, the more result reports developers have to review. If you skim them and keep assigning work, you may lose track of changes until even AI's explanations become difficult to understand. Eventually, you may be unable to choose the next task yourself and simply follow its suggestions.
+The developer is working on `GET /cars`, the API that lists the cars. The code is written and the database is ready.
 
-### 1.4. Existing Development Practices Are Hard to Change
+What’s next?
 
-A project's design, code, and testing environment are interdependent. If you continue adding features on a weak foundation, changing how you develop becomes harder later.
+The developer needs to check that `GET /cars` works as expected. They start the service and cautiously run `curl localhost/cars`.
 
-Without a clear design, you first need to determine the responsibilities and dependencies of the features related to a change. If components are tightly entangled, you may need to reorganize the code and execution environment before you can even write tests.
+Of course, things rarely work on the first try. The developer fixes the error and runs `curl localhost/cars` again. This time the result looks right.
 
-In an environment where AI cannot run tests itself, a person must check behavior after every code change. However fast implementation becomes, verification and communicating the results remain limited by human speed. The environment and tools must allow AI to run tests and verify its changes.
+Running `curl localhost/cars` every time is a nuisance. One developer can only write code so fast, though, and the command takes up a small part of that time. A nuisance is about all it amounts to.
 
-Product planners and designers also have established ways of working. Even if AI makes new divisions of responsibility possible, the way people communicate requirements and review results will not change immediately. Adjusting to one another's practices can take more time and effort than expected.
+#### When the Designer Checks the Work
+
+The next morning, the designer gets back the features assigned the day before. The used-car listing API is among them. The design document spelled out everything it was supposed to do.
+
+What should the designer do now?
+
+Check that the listing API works as designed. The designer starts the service and cautiously runs `curl localhost/cars`.
+
+Does it work? Of course it doesn’t. Things rarely work on the first try.
+
+The designer records what happened and asks the developer for a fix. It’ll be another day before the designer can check it. A complicated API can take several rounds of this.
+
+#### Communicating the Design Through Tests
+
+To avoid those rounds of checking and rework, the designer could have specified what `curl localhost/cars` should return when first assigning the work. Two people can look at the same response and reach different conclusions about whether it’s correct.
+
+There’s a more precise way to say “run `curl localhost/cars` and check what comes back” in a developer’s own language.
+
+```ts
+describe('when there is a used car', () => {
+    var car
+
+    before(()=>{
+        car = createUsedCar()
+    })
+
+    it('returns the list of used cars', () => {
+        const res = fetch('http://localhost/cars')
+
+        expect(res.status).toBe(200)
+        expect(res.body).toEqual([car])
+    })
+})
+
+describe('when there are no used cars', () => {
+    it('returns an empty list', () => {
+        const res = fetch('http://localhost/cars')
+
+        expect(res.status).toBe(200)
+        expect(res.body).toEqual([])
+    })
+})
+```
+
+A test like this serves as an executable design document. Leave the empty case open and AI might return `404 Not Found`. If the designer specifies `200 OK` and an empty list, `[]`, the developer can implement that behavior and use the same test to check it.
+
+Now remember that there are ten developers. They might add or change dozens of APIs in a day. How do you know the ones that worked yesterday still work? With the designer’s expectations written down as tests, the developers can check existing behavior every time they change the code.
+
+#### Why Writing Tests Is Hard
+
+Writing a test first and implementing the behavior it describes is test-driven development (TDD). TDD can feel unfamiliar if you have little experience with top-down development.
+
+It takes thought and experience to write efficient tests. That’s another reason AI coding can be hard.
+
+### 1.3. Experience Launching and Running a Service
+
+AI quickly builds the features you need. You try them and they work pretty well. There are a few minor bugs. Is it time to launch?
+
+I think you should fix every bug you know about before launch. Some developers say a few are inevitable. But an error you saw just once during development can happen several times a day once enough people use that feature.
+
+A wave of previously undiscovered bugs can surface right after launch. Add the ones you knew about and put off, and the team can struggle to keep up. If the damage keeps spreading, you may have to take the service offline until you get it under control.
+
+Even if you do your best, it’s hard to satisfy the people who use a service open to the public. Developers need high standards for quality.
 
 ## 2. How AI Coding Changes Development
-
-I covered specific methods for analysis, design, and testing in [Backend Service Analysis and Design]({% post_url 2025-04-01-backend-design-1-en %}).
 
 This section looks at how development practices can change with AI coding.
 
@@ -145,9 +205,9 @@ If reviews and discussions can happen as needed, teams can shorten or remove fix
 
 Connecting AI to a task tracker reduces the need for developers to relay each task or copy results between tools. AI can read work items directly and update their status and results.
 
-In an actual project, I had AI leave completion reports as comments on work items and update their status. This is the GitHub Projects Kanban board we used.
+On one project, I had AI post its completion report as a comment on the work item and update its status. Here are some of the cards from our GitHub Projects board, translated into English. [Original screenshot]({{ '/assets/aicode/part1/github-projects.png' | relative_url }})
 
-![GitHub Projects Kanban board showing real project tasks under Todo, In progress, and Done, with priorities. Task descriptions are in Korean.]({{ '/assets/aicode/part1/github-projects.png' | relative_url }})
+[![English rendering of the project’s Kanban board. Tasks are grouped under Todo, In progress, and Done, with their issue numbers, labels, and priorities.]({{ '/assets/aicode/part2/github-projects-en.svg' | relative_url }})]({{ '/assets/aicode/part2/github-projects-en.svg' | relative_url }})
 
 Keeping completion reports on their work items brings requirements, changes, and verification results together. It also reduces the need to accumulate separate task reports as documents in the code repository.
 
@@ -223,17 +283,17 @@ Repositories used to be divided by responsibility, such as frontend and backend,
 
 If one AI handles both frontend and backend implementation, however, a monorepo containing the related projects is convenient. It can change an API and the screens that call it together, keeping the related changes in one commit.
 
-Workspaces, like repositories, are better unified.
+Workspaces, like repositories, are better unified. What matters is an environment where AI can finish its assigned work without human intervention.
 
-In a recent project, the Android kiosk app and backend had separate workspaces. The Android app needed to run on the development PC, while the backend ran on a remote server.
+**A kiosk app and its backend**
 
-I needed to check that a payment made in the app was handled correctly by the backend. But separate AI agents were running in the two workspaces, so I had to coordinate their work.
-
-As a workaround, I had the agents request work through a task board and check and respond to each other's requests. Looking back, it would have been easier to combine the repositories and workspaces so that one agent could modify and verify both the app and backend.
-
-![Separate workspaces require the app and backend agents to exchange requests and results through a task board. In the proposed unified workspace, one agent modifies and verifies both.]({{ '/assets/aicode/part2/unified-ai-workspace-en.svg' | relative_url }})
-
-What matters is an environment where AI can finish its assigned work without human intervention.
+> In a recent project, the Android kiosk app and backend had separate workspaces. The app had to run on the development PC, while the backend ran on a remote server.
+>
+> I needed to check that the backend correctly handled a payment made in the app. The two workspaces had separate AI agents, so I had to coordinate their work.
+>
+> As a workaround, I had the agents use a task board to request work from each other and respond to those requests. In hindsight, it would have been easier to combine the repositories and workspaces so one agent could modify and verify both the app and backend.
+>
+> ![In separate workspaces, the app and backend agents exchange requests and results through a task board. In the proposed unified workspace, one agent modifies and verifies both.]({{ '/assets/aicode/part2/unified-ai-workspace-en.svg' | relative_url }})
 
 ## 3. What to Avoid in AI Coding
 
@@ -295,11 +355,49 @@ If AI can access production, assume that some kind of incident will eventually o
 
 Human error or defects can defeat safeguards, so safeguards need multiple layers. The starting point is preventing AI from accessing production.
 
-## 4. How Developers Should Learn
+### 3.5. Joint Coding Area
+
+When we wrote all the code ourselves, people tended to have fairly clear areas of responsibility, such as frontend or backend. It was hard for one person to know an entire project inside out. Now that AI handles implementation, our areas of work can easily overlap.
+
+Suppose the lead on a used-car marketplace puts one developer in charge of sales and another in charge of search. Both can change the rule for which listings are visible. The lead hasn’t said who owns that rule when something goes wrong. The team agreed to hide reserved cars from search, yet a car someone just reserved still shows up. The search code only filters out cars marked as sold.
+
+The sales developer thinks, “The reservation status changed correctly. Search will take care of it.” The search developer thinks, “Whoever built reservations will finish the job,” and moves on.
+
+Meanwhile, the developer building new-listing alerts calls the search API with a user’s saved filters. Now that reserved car shows up in an alert, too. When ownership is unclear, the faster we add features with AI, the faster the quality of the service slips.
+
+![Sales developer A and search developer B can both change the backend listing visibility rule. B and alerts developer C can both change the saved search filters in the database.]({{ '/assets/aicode/part2/fullstack-edit-overlap-en.svg' | relative_url }})
+
+I wish the two developers had done more when they saw the bug. But the lead who divided up the work bears the most responsibility. If the lead thinks the job is done once A has sales and B has search, that’s managing for the lead’s own convenience. Blaming the two developers afterward is worse.
+
+### 3.6. Asking AI for Trouble
+
+The developer is busy with something else and the AI is sitting idle. Might as well give it something to do. “Look through the whole codebase and see what you can improve.”
+
+AI will sometimes report even the smallest things as problems. Pick one and ask why it’s a problem, and this time it says there’s nothing wrong.
+
+It feels as though giving AI something to do ought to help. To my mind, that’s asking for trouble.
+
+## 4. Is Vibe Coding a Good Idea?
+
+Vibe coding is one way to code with AI. You barely look at the code it writes. You run it, see what happens, and ask for the next change. Keep adding features that way and it’s easy to miss how complicated things have become behind the screen.
+
+The ticketing service I worked on began with a month of vibe coding by the company’s CEO, who wasn’t a developer. Once the screens for managing events and checking sales were in place, the CEO said all that was left was to hook up a kiosk. We were able to launch because I joined after that first month and stayed on to manage development.
+
+### 4.1. One Payment List, Five Ledgers
+
+At the box office, payments for admission tickets appeared right alongside purchases of exhibition catalogs. A review of the database schema showed that each sales feature recorded its transactions in its own ledger. The system brought the five ledgers together only when a clerk opened the payment list.
+
+![Admission tickets, merchandise and catalogs, third-party orders, memberships, and exhibition tours each have their own ledger. The clerk sees a single payment list.]({{ '/assets/aicode/part2/sales-ledgers-en.svg' | relative_url }})
+
+> Could you print me another receipt for the catalog I bought yesterday?
+
+To the clerk, that’s one receipt to print. To find the original transaction, the software needed an order number for a ticket purchase or a payment number from the merchandise ledger for a catalog. Whenever developers changed how refunds or reconciliation worked, they had to account for a different set of rules for each product.
+
+## 5. Getting Better at AI Coding
 
 If AI handles implementation, what should developers learn, and what experience should they build?
 
-### 4.1. Focus on Software Engineering Fundamentals
+### 5.1. Focus on Software Engineering Fundamentals
 
 Until last year, I told team members interested in practices such as design patterns and TDD that studying them would bring little recognition or fair evaluation.
 
@@ -313,7 +411,7 @@ Software engineering is particularly difficult because its areas of knowledge ar
 
 AI may have made development easier, but it has raised the level of skill required of developers.
 
-### 4.2. Write Code Yourself
+### 5.2. Write Code Yourself
 
 With AI doing the implementation, opportunities to code manually have almost disappeared. But we still need the experience of writing code and thinking through what could go wrong, the strengths and weaknesses of the current structure, and whether a better structure is possible.
 
@@ -327,7 +425,7 @@ Once a project works without problems, you may see no reason to change it furthe
 
 There are no shortcuts to learning. You grow by thinking problems through.
 
-## 5. Closing Thoughts
+## 6. Closing Thoughts
 
 AI has not fundamentally changed the development process. Analysis, design, implementation, and verification remain. The change feels substantial to individual developers because what they personally need to do has changed.
 
@@ -340,6 +438,8 @@ As AI coding becomes widespread, anyone can develop software to some extent. A d
 ## Some Personal Thoughts
 
 Will developers disappear?
+
+People who used to ask “Can AI replace developers?” now ask when it will happen.
 
 With further progress, the profession of software developer may eventually disappear. But I suspect that if AI can fully replace developers, few other occupations will remain either. If you enjoy development, there is reason to keep going.
 
