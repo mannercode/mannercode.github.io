@@ -16,7 +16,7 @@
         "**/_site/**": true
     },
     "remote.downloadExtensionsLocally": true,
-    "plantuml.server": "http://home:8080/",
+    "plantuml.server": "http://localhost:5020/",
     "plantuml.render": "PlantUMLServer",
     "[markdown]": {
         "editor.defaultFormatter": "DavidAnson.vscode-markdownlint"

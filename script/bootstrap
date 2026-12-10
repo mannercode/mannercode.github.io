@@ -2,5 +2,6 @@
 
 set -e
 
-gem install bundler -v 4.0.4
-BUNDLER_VERSION=4.0.4 bundle install
+export BUNDLER_VERSION=4.1.2
+gem install --no-document bundler -v "$BUNDLER_VERSION"
+bundle install
