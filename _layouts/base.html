@@ -1,5 +1,12 @@
+{%- assign page_lang = page.lang | default: site.lang -%}
+{%- assign local_pages = site.pages | where: "lang", page_lang -%}
+{%- assign local_home = local_pages | where: "translation_key", "home" | first -%}
+{%- if page.translation_key -%}
+  {%- assign collection_name = page.collection | default: "pages" -%}
+  {%- assign translations = site[collection_name] | where: "translation_key", page.translation_key | sort: "lang" | reverse -%}
+{%- endif -%}
 <!DOCTYPE html>
-<html lang="{{ page.lang | default: site.lang | default: "en" }}">
+<html lang="{{ page_lang }}">
 
   {%- include head.html -%}
 
@@ -7,8 +14,9 @@
 
     {%- include header.html -%}
 
-    <main class="page-content" aria-label="Content">
+    <main class="page-content" aria-label="{{ site.data.languages[page_lang].content_label }}">
       <div class="wrapper">
+        {%- include language-switcher.html -%}
         {{ content }}
       </div>
     </main>

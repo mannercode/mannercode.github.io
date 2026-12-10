@@ -1,0 +1,10 @@
+ko:
+  name: 한국어
+  switch_label: 언어 선택
+  content_label: 본문
+  date_format: "%Y년 %-m월 %-d일"
+en:
+  name: English
+  switch_label: Language
+  content_label: Content
+  date_format: "%b %-d, %Y"

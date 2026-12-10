@@ -1,0 +1,13 @@
+{%- if translations.size > 1 -%}
+  <nav class="language-switcher" aria-label="{{ site.data.languages[page_lang].switch_label }}">
+    {%- for translation in translations -%}
+      {%- assign language_name = site.data.languages[translation.lang].name -%}
+      {%- if translation.url == page.url -%}
+        <span lang="{{ translation.lang }}" aria-current="page">{{ language_name }}</span>
+      {%- else -%}
+        <a href="{{ translation.url | relative_url }}" lang="{{ translation.lang }}" hreflang="{{ translation.lang }}">{{ language_name }}</a>
+      {%- endif -%}
+      {%- unless forloop.last -%}<span aria-hidden="true">·</span>{%- endunless -%}
+    {%- endfor -%}
+  </nav>
+{%- endif -%}

@@ -1,4 +1,18 @@
 @use "minima/settings" as *;
 
-// Placeholder to allow defining custom styles that override everything else.
-// (Use `_sass/minima/custom-variables.scss` to override variable defaults)
+.language-switcher {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .5rem;
+  margin-bottom: $spacing-unit * .5;
+  font-size: $small-font-size;
+
+  a, [aria-current="page"] {
+    padding: .25rem;
+  }
+
+  [aria-current="page"] {
+    font-weight: 600;
+  }
+}

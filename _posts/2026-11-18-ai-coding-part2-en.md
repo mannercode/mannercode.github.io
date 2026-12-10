@@ -157,7 +157,7 @@ Developers set up the project so that planners can ask AI for changes and run th
 
 We can go further by developing a prototype and production system separately, in parallel. Previously, maintaining two projects required more people and time. Now a planner can build and modify the prototype directly with AI, reducing the developer's workload.
 
-The planner and developer use the prototype to agree on the scope and priority of features for the production system. The developer refines their business rules, designs the APIs and data structures, and delegates implementation to AI. While the developer adds testing and operational requirements and integrates the features into the service, the planner can keep experimenting with new ideas in the prototype.
+The planner and developer use the prototype to agree on the scope and priority of features for the production system. The developer refines their business rules, designs the APIs and data structures, and delegates implementation to AI. While the developer tests the features and gets them ready for production, the planner can keep experimenting with new ideas in the prototype.
 
 #### Take Full-Stack Responsibility for Several Services
 
@@ -381,7 +381,7 @@ It feels as though giving AI something to do ought to help. To my mind, that’s
 
 Vibe coding is one way to code with AI. You barely look at the code it writes. You run it, see what happens, and ask for the next change. Keep adding features that way and it’s easy to miss how complicated things have become behind the screen.
 
-The ticketing service I worked on began with a month of vibe coding by the company’s CEO, who wasn’t a developer. Once the screens for managing events and checking sales were in place, the CEO said all that was left was to hook up a kiosk. We were able to launch because I joined after that first month and stayed on to manage development.
+The ticketing service I worked on began with a month of vibe coding by the company’s CEO, who wasn’t a developer. Once the screens for managing events and checking sales were in place, the CEO said all that was left was to hook up a kiosk. We were able to launch because I joined the project after that first month and continued developing the service.
 
 ### 4.1. One Payment List, Five Ledgers
 

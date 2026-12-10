@@ -6,4 +6,8 @@
 # See: https://jekyllrb.com/docs/themes/#overriding-theme-defaults
 #
 layout: home
+title: 글 목록
+lang: ko
+translation_key: home
+description: 리팩터링, 디자인 패턴, OOP, TDD, DDD, 소프트웨어 아키텍처.
 ---

@@ -45,7 +45,7 @@ Work had been done, but it had not been done properly. It was like a house suppo
     <source src="{{ '/assets/aicode/part1/leaking-house-defects.mp4' | relative_url }}" type="video/mp4">
     <a href="{{ '/assets/aicode/part1/leaking-house-defects.mp4' | relative_url }}">Watch the construction defects video</a>
   </video>
-  <figcaption id="leaking-house-caption">A compilation of water leaks and unfinished construction. Silent, approximately 1 minute 7 seconds. <a href="https://www.youtube.com/watch?v=_HjdVs9gjX4&amp;t=164s">Original video</a></figcaption>
+  <figcaption id="leaking-house-caption">A compilation of water leaks and defects in the finish work. Silent, approximately 1 minute 7 seconds. <a href="https://www.youtube.com/watch?v=_HjdVs9gjX4&amp;t=164s">Original video</a></figcaption>
 </figure>
 
 The system was also far too complex for the size of the team. One lead and two developers were building all eight applications and servers shown below.
@@ -106,7 +106,7 @@ On my first day, I asked the team lead to introduce the project. He replied that
 
 When the CEO returned after briefly stepping out, the team lead went into a meeting room with him. A little later, the CEO called me in.
 
-He said the lead had spoken very negatively about me: I was a developer who did not even know Java, and the CEO should think carefully about hiring me. The CEO asked whether there really was a problem and whether I could use Java.
+He said the lead had spoken very negatively about me. The lead had told him I did not even know Java and urged him to bear that in mind. The CEO asked whether there really was a problem and whether I could use Java.
 
 I did not want to answer. It was frustrating that the CEO, who had just been criticizing the lead, now doubted my ability based on what the lead said. He seemed unable to trust anyone and lacked a basis for deciding whom to trust.
 
@@ -216,8 +216,8 @@ While I developed the new backend (`marksman`) and user app (`pointman`), the te
 I tried GitHub Projects to bring requirements and results together. The CEO would register tasks, and developers would work on them and leave results and relevant information in comments.
 
 <figure>
-  <a href="{{ '/assets/aicode/part1/github-projects.png' | relative_url }}"><img src="{{ '/assets/aicode/part1/github-projects.png' | relative_url }}" alt="GitHub Projects board with tasks organized as Todo, In progress, and Done" width="480" loading="lazy" style="max-width:100%;height:auto;"></a>
-  <figcaption>GitHub Projects, used to keep requirements and task results in one place. Task descriptions are in Korean.</figcaption>
+  <a href="{{ '/assets/aicode/part2/github-projects-en.svg' | relative_url }}"><img src="{{ '/assets/aicode/part2/github-projects-en.svg' | relative_url }}" alt="Nine task cards grouped under Todo, In progress, and Done on our GitHub Projects board" width="750" height="470" loading="lazy" style="max-width:100%;height:auto;"></a>
+  <figcaption>Nine translated cards from the board we used to track requirements and results. <a href="{{ '/assets/aicode/part1/github-projects.png' | relative_url }}">Original Korean screenshot</a></figcaption>
 </figure>
 
 That arrangement lasted about a day. The CEO went back to sending requirements through multiple channels, and developers stopped recording results on the tasks.
@@ -415,7 +415,7 @@ After development, the CEO and I checked the result and deployed it to the museu
 
 The museum called the next morning. Staff strongly complained that the point-of-sale system lacked essential features and that functions available in the old service were missing. Within half a day, we took down the new system (`superman`) and restored the old one (`legacy`).
 
-The rollback became entirely my fault. I was criticized for producing such problems despite having more than twenty years of development experience.
+I got all the blame for the rollback. I was criticized for producing such problems despite having more than twenty years of development experience.
 
 I believed the rushed schedule had left the system incomplete and inadequately verified, but I did not say so to the CEO. I did not want to sound as though I was making excuses.
 
