@@ -1,6 +1,6 @@
 # AI 코딩의 어려움과 개발 방법 — 본문 첨부물
 
-[2편 정본](../../../_posts/ko/2026-11-18-ai-coding-part2.md)에서 사용하는 이미지를 관리한다. 후보 첨부물과 제작 기록은 [별도 폴더](../../../aicode/part2/README.md)에 있다.
+[AI 코딩의 어려움과 개발 방법](../../../_posts/ko/2026-11-18-ai-coding-challenges-and-practices.md)에서 사용하는 이미지를 관리한다. 후보 첨부물과 제작 기록은 [별도 폴더](../../../aicode/part2/README.md)에 있다.
 
 | 파일 | 사용 위치 | 출처·설명 |
 | --- | --- | --- |
@@ -14,6 +14,6 @@
 | [sales-ledgers.svg](./sales-ledgers.svg) | 4.1 결제 목록은 하나인데 장부는 다섯 개였다 | 판매 기능별로 따로 기록한 다섯 장부를 매표소의 결제 목록에서 함께 조회하는 구조 |
 | [sales-ledgers-en.svg](./sales-ledgers-en.svg) | 영어판 4.1 One Payment List, Five Ledgers | 다섯 장부와 매표소의 결제 목록을 보여 주는 영문 도식 |
 
-2.2 작업 관리의 GitHub Projects 캡처는 1편과 같은 [github-projects.png](../part1/github-projects.png)를 참조한다.
+2.2 작업 관리에서는 「AI 코딩으로 생긴 일」에 실린 [GitHub Projects 캡처](../part1/github-projects.png)를 함께 사용한다.
 
 이전 원고의 [주택 설계도 비유 그림](./house-blueprint-ai-delegation.png)은 [제작 기록](../../../aicode/part2/README.md#주택-설계도-비교-그림)과 함께 보관한다.

@@ -3,7 +3,8 @@ layout: post
 title: "AI 코딩의 어려움과 개발 방법"
 date: 2026-11-18 00:00:00 +0900
 lang: ko
-translation_key: ai-coding-part2
+translation_key: ai-coding-challenges-and-practices
+redirect_from: /2026/11/18/ai-coding-part2.html
 ---
 
 ## 들어가며

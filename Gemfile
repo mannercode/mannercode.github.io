@@ -11,4 +11,5 @@ gem 'bigdecimal'
 
 group :jekyll_plugins do
   gem "jekyll-plantuml"
+  gem "jekyll-redirect-from"
 end

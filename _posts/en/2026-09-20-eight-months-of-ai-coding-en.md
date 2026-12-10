@@ -1,15 +1,16 @@
 ---
 layout: post
-title: "Understanding AI Coding (1): How AI Changed the Development Environment"
+title: "What Happened When We Started Coding with AI"
 lang: en
 description: "From rescuing a legacy system to solo development with AI and a nondeveloper CEO taking the lead: eight months of experience with verification, collaboration, and the developer's role."
 modified_date: 2026-11-18
-translation_key: ai-coding-part1
+translation_key: eight-months-of-ai-coding
+redirect_from: /2026/09/20/ai-coding-part1-en.html
 ---
 
 ## Introduction
 
-I want to begin this discussion of AI coding with eight months of project experience. I worked on rescuing a legacy system, developing several applications on my own with AI, and eventually working on a project where the CEO used AI to lead development. Along the way, the division of work, decision-making process, and my role as a developer changed several times. Who implemented, who decided, and who verified the results changed too.
+I spent eight months developing a ticketing service for exhibitions and events. I helped get a legacy system ready for launch, then built several applications on my own with AI. Eventually the CEO started coding with AI and took the lead on development. My role changed several times, as did the way we divided the work, made decisions, and checked that the software worked.
 
 Given how quickly AI changes, I should mention that the models I used during this period ranged from Opus 4.6 to 5.0.
 
@@ -17,8 +18,6 @@ In this article, I distinguish two ways of coding:
 
 - **Manual coding**: developers write and modify the implementation themselves.
 - **AI coding**: people describe requirements and delegate writing and modifying code to AI.
-
-Part 1 looks back at the positions each participant, including me, worked from and what we experienced with AI coding. [Part 2]({% post_url en/2026-11-18-ai-coding-part2-en %}) draws on that experience to discuss the difficulties of AI coding and strategies for development.
 
 ## 1. Joining the Development Team
 
@@ -455,4 +454,4 @@ Trust failed to develop between the original team lead and the CEO, and between 
 
 We need to respect each other's expertise. Developers must understand business needs, and the CEO must incorporate developers' technical judgment and verification results into decisions. A working partnership cannot be built by one side alone.
 
-Next: [Why AI Coding Is Hard and How to Approach It]({% post_url en/2026-11-18-ai-coding-part2-en %})
+Related reading · [Why AI Coding Is Hard and How to Approach It]({% post_url en/2026-11-18-ai-coding-challenges-and-practices-en %})

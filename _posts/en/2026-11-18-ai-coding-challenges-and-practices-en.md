@@ -4,7 +4,8 @@ title: "Why AI Coding Is Hard and How to Approach It"
 date: 2026-11-18 00:00:00 +0900
 lang: en
 description: "A developer’s experience with AI coding, from designing work and writing tests to sharing responsibility and launching a ticketing service."
-translation_key: ai-coding-part2
+translation_key: ai-coding-challenges-and-practices
+redirect_from: /2026/11/18/ai-coding-part2-en.html
 ---
 
 ## Introduction
@@ -455,4 +456,4 @@ Can junior developers compete with senior developers?
 
 Experience with several languages and frameworks does not provide a major advantage in AI coding. Among the senior developers I have met, few have consistently developed software engineering skills such as design and testing. I believe juniors who acquire those skills have a chance to compete.
 
-Previous: [Understanding AI Coding (1): How AI Changed the Development Environment]({% post_url en/2026-09-20-ai-coding-part1-en %})
+Related reading · [What Happened When We Started Coding with AI]({% post_url en/2026-09-20-eight-months-of-ai-coding-en %})

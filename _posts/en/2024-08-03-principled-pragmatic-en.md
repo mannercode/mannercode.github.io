@@ -4,6 +4,7 @@ title: "The Ideological Wars of Software Development: Why Do Developers Act This
 lang: en
 modified_date: 2026-11-18
 translation_key: principled-pragmatic
+redirect_from: /2024/02/03/principled-pragmatic-en.html
 ---
 
 ![](/assets/images/principle-pragmatic.webp)
