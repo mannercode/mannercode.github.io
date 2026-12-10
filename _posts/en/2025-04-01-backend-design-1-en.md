@@ -461,4 +461,4 @@ In this article, we used use case diagrams to establish a project's goals and ca
 
 In the next article, we will look at how to analyze the main use cases in greater detail.
 
-Next: [Backend Service Analysis and Design (2)]({% post_url 2025-05-01-backend-design-2-en %})
+Next: [Backend Service Analysis and Design (2)]({% post_url en/2025-05-01-backend-design-2-en %})

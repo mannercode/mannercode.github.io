@@ -811,4 +811,4 @@ MoviesService --> MoviesRepository
 
 ---
 
-이전 글: [백엔드 서비스 분석과 설계 (2)]({% post_url 2025-05-01-backend-design-2 %})
+이전 글: [백엔드 서비스 분석과 설계 (2)]({% post_url ko/2025-05-01-backend-design-2 %})

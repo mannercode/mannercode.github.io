@@ -332,7 +332,7 @@ A bottom-up approach, starting from data and implementation, **first defines DDL
 
 A top-down approach, starting from concepts, **begins with the use case—the domain concept—of creating showtimes**. It identifies the steps involved and designs endpoint paths around that flow. This makes a namespace such as `/showtime-creation` a natural choice.
 
-Both approaches have advantages and disadvantages. From the perspective of [Essence-Based Interpretation (EBI)]({% post_url 2024-05-04-ebi-en %}), however, a top-down approach makes it easier to keep domain concepts and API structure consistent.
+Both approaches have advantages and disadvantages. From the perspective of [Essence-Based Interpretation (EBI)]({% post_url en/2024-05-04-ebi-en %}), however, a top-down approach makes it easier to keep domain concepts and API structure consistent.
 
 ### 4.4. APIs with Long Query Parameters
 
@@ -642,6 +642,6 @@ The final design still lacks ticket generation and validation for overlapping sh
 
 ---
 
-Previous: [Backend Service Analysis and Design (1)]({% post_url 2025-04-01-backend-design-1-en %})
+Previous: [Backend Service Analysis and Design (1)]({% post_url en/2025-04-01-backend-design-1-en %})
 
-Next: [Backend Service Analysis and Design (3)]({% post_url 2025-06-01-backend-design-3-en %})
+Next: [Backend Service Analysis and Design (3)]({% post_url en/2025-06-01-backend-design-3-en %})

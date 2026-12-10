@@ -57,7 +57,7 @@ To give AI that much work and make good use of it, you need to be a capable desi
 
 One thing that helps is to let AI draft a design for you to review. Making requirements concrete on a blank page can be surprisingly hard. It’s usually easier to read a draft and change it.
 
-I describe the top-down approach in more detail in [Backend Service Analysis and Design]({% post_url 2025-04-01-backend-design-1-en %}).
+I describe the top-down approach in more detail in [Backend Service Analysis and Design]({% post_url en/2025-04-01-backend-design-1-en %}).
 
 ### 1.2. Test Automation
 
@@ -455,4 +455,4 @@ Can junior developers compete with senior developers?
 
 Experience with several languages and frameworks does not provide a major advantage in AI coding. Among the senior developers I have met, few have consistently developed software engineering skills such as design and testing. I believe juniors who acquire those skills have a chance to compete.
 
-Previous: [Understanding AI Coding (1): How AI Changed the Development Environment]({% post_url 2026-09-20-ai-coding-part1-en %})
+Previous: [Understanding AI Coding (1): How AI Changed the Development Environment]({% post_url en/2026-09-20-ai-coding-part1-en %})

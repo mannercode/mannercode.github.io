@@ -810,4 +810,4 @@ In the next article, we will discuss testing `ShowtimeCreationService`.
 
 ---
 
-Previous: [Backend Service Analysis and Design (2)]({% post_url 2025-05-01-backend-design-2-en %})
+Previous: [Backend Service Analysis and Design (2)]({% post_url en/2025-05-01-backend-design-2-en %})

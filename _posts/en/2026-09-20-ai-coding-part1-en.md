@@ -18,7 +18,7 @@ In this article, I distinguish two ways of coding:
 - **Manual coding**: developers write and modify the implementation themselves.
 - **AI coding**: people describe requirements and delegate writing and modifying code to AI.
 
-Part 1 looks back at the positions each participant, including me, worked from and what we experienced with AI coding. [Part 2]({% post_url 2026-11-18-ai-coding-part2-en %}) draws on that experience to discuss the difficulties of AI coding and strategies for development.
+Part 1 looks back at the positions each participant, including me, worked from and what we experienced with AI coding. [Part 2]({% post_url en/2026-11-18-ai-coding-part2-en %}) draws on that experience to discuss the difficulties of AI coding and strategies for development.
 
 ## 1. Joining the Development Team
 
@@ -455,4 +455,4 @@ Trust failed to develop between the original team lead and the CEO, and between 
 
 We need to respect each other's expertise. Developers must understand business needs, and the CEO must incorporate developers' technical judgment and verification results into decisions. A working partnership cannot be built by one side alone.
 
-Next: [Why AI Coding Is Hard and How to Approach It]({% post_url 2026-11-18-ai-coding-part2-en %})
+Next: [Why AI Coding Is Hard and How to Approach It]({% post_url en/2026-11-18-ai-coding-part2-en %})
