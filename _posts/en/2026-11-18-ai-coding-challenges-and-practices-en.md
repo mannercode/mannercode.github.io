@@ -10,11 +10,9 @@ redirect_from: /2026/11/18/ai-coding-part2-en.html
 
 ## Introduction
 
-AI has changed how I develop software. I used to write the code and ask AI to review it. Now AI implements the feature and I review what it built.
+AI has changed how we develop software. Not long ago, it was hard to build even a simple service without a developer. Now AI makes it much easier to turn an idea into working software. Some developers are finally starting projects they’d only ever thought about. People with no programming background are building and running services on their own.
 
-Some people welcome the change. They’ve started projects they used to only think about. Some people with no development background even build and run services on their own.
-
-Other developers tell me AI is ruining their projects. They ask for one feature and get a pile of unnecessary code along with it. By the time they’ve worked out what to keep and what to throw away, they could have written it themselves.
+Not everyone welcomes the change. Some developers say AI is ruining their projects. They ask for one feature and get a pile of unnecessary code along with it. By the time they’ve worked out what to keep and what to throw away, they could have written it themselves.
 
 How much to hand over to AI depends on the project. A team without a developer might have AI do everything from design to implementation. Even with a few technical shortcomings, that can be a good choice if it serves the project’s purpose.
 
