@@ -800,14 +800,16 @@ MoviesService --> MoviesRepository
 
 ## 9. Conclusion
 
-We designed and refactored `ShowtimeCreationService`, establishing several naming conventions along the way.
+In the sequence diagram we drew in Part 2, one arrow shows the frontend requesting new showtimes. Another shows the backend returning a success response. How many tickets might we have to generate between those two arrows? At the start of this article, we worked it out to be 960 million. We redesigned `ShowtimeCreationService` so it could acknowledge the request right away and report the result when the job was done.
 
-We also defined the entities. Since the `Theater` entity's `seatmap` property serves as a template for generating tickets, we defined it as a value object.
+Designing the ticket raised another interesting question. Is seat A1 at the 10 a.m. screening the same seat as A1 at the 1 p.m. screening?
 
-This kind of judgment is still difficult for AI. When I asked ChatGPT o3 and Gemini 2.5 Pro to design entities for MSA, both modeled `Seat` as an entity. But making `Seat` an entity could put a substantial load on the database, potentially revealing performance problems late in the project.
+Walk into the theater and you'll find one chair. The booking system has two tickets to sell. Even after we sell the 10 a.m. ticket, the 1 p.m. ticket is still available. So we modeled the `seatmap` on `Theater` as a value object that we use to generate tickets. Each `Ticket` belongs to a particular showtime and tracks whether it has been sold.
 
-In the next article, we will discuss testing `ShowtimeCreationService`.
+We're ready to write some tests. Before we do, there's one question I'd like to settle. After all the trouble we took to refactor `ShowtimeCreationService`, why does `ShowtimeBulkCreatorService` still create both showtimes and tickets?
 
 ---
 
 Previous: [Backend Service Analysis and Design (2)]({% post_url en/2025-05-01-backend-design-2-en %})
+
+Next: [Backend Service Analysis and Design (3.5)]({% post_url en/2025-06-11-backend-design-3.5-en %})
