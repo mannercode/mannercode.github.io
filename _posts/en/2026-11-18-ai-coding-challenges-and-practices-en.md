@@ -38,9 +38,9 @@ This works well enough on a small project where the two can talk whenever they n
 
 ![Implementation proceeds upward from the database schema through the backend lookup to GET /cars. The service calls the repository to retrieve cars and their owners.]({{ '/assets/aicode/part2/used-car-bottom-up-en.svg' | relative_url }})
 
-#### Ten Developers Working a Different Shift
+#### Ten Developers Half a World Away
 
-Now imagine ten developers sharing the work on the same marketplace. Their shift starts after the person designing the system has gone home.
+Now imagine ten developers on the other side of the world building the same marketplace together. Because of the time difference, their workday starts after the system designer has gone home.
 
 If a developer asks, “Should the listing show the owner’s name too?”, the answer won’t come until the next day. Waiting whenever a requirement is unclear or conflicts with existing code holds up the work. Guessing can mean doing it twice.
 
