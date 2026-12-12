@@ -1,27 +1,26 @@
-<footer class="site-footer h-card">
+{%- assign labels = site.data.languages[page_lang] -%}
+{%- assign about_page = local_pages | where: "translation_key", "about" | first -%}
+<footer class="site-footer">
   <div class="wrapper">
-
-    <div class="footer-col-wrapper">
-      <div class="footer-col">
-        {%- if site.author %}
-        <ul class="contact-list">
-          {% if site.author.youtube -%}
-          <li><a class="u-email" href="{{ site.author.youtube }}">{{ site.author.youtube }}</a></li>
-          {% endif -%}
-          {% if site.author.github -%}
-          <li><a class="u-email" href="{{ site.author.github }}">{{ site.author.github }}</a></li>
-          {% endif -%}
-          {% if site.author.email -%}
-          <li><a class="u-email" href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></li>
-          {%- endif %}
-        </ul>
+    <p>{{ labels.footer_description | escape }}</p>
+    <nav aria-label="{{ labels.footer_links_label | escape }}">
+      <ul class="footer-links">
+        {%- if local_home and page.url != local_home.url %}
+        <li><a href="{{ local_home.url | relative_url }}">{{ local_home.title | escape }}</a></li>
         {%- endif %}
-      </div>
-      <div class="footer-col">
-        <p>{{ local_home.description | default: site.description | escape }}</p>
-      </div>
-    </div>
-
+        {%- if about_page %}
+        <li><a href="{{ about_page.url | relative_url }}"{% if page.url == about_page.url %} aria-current="page"{% endif %}>{{ about_page.title | escape }}</a></li>
+        {%- endif %}
+        {%- if site.author.github %}
+        <li><a rel="me" href="{{ site.author.github | escape }}">GitHub</a></li>
+        {%- endif %}
+        {%- if site.author.youtube %}
+        <li><a rel="me" href="{{ site.author.youtube | escape }}">YouTube</a></li>
+        {%- endif %}
+        {%- if site.author.email %}
+        <li><a class="u-email" href="mailto:{{ site.author.email | escape }}">{{ labels.email_label }}</a></li>
+        {%- endif %}
+      </ul>
+    </nav>
   </div>
-
 </footer>

@@ -49,7 +49,7 @@ AI의 변화가 워낙 빠르니 덧붙이자면, 당시 사용하던 모델은 
 
 시스템 구성도 팀 규모에 비해 지나치게 복잡했다. 팀장 한 명과 팀원 두 명이 아래의 앱·서버 8개를 모두 개발하고 있었다.
 
-<div style="max-width:100%;overflow-x:auto;" role="region" aria-label="기존 시스템 구성도" tabindex="0" markdown="1">
+<div class="diagram-scroll" role="region" aria-label="기존 시스템 구성도" tabindex="0" markdown="1">
 
 {% plantuml %}
 @startuml

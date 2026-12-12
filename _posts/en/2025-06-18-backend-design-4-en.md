@@ -15,7 +15,7 @@ Let's implement the `Create Showtimes` use case we've spent the last few article
 
 The sequence diagrams in Part 3 show the order in which the services call one another. Let's draw a component diagram so we can see at a glance which services depend on which others. I've kept only the parts involved in creating showtimes and generating tickets, using the short names from Part 3.5.
 
-{% plantuml style="max-width: 100%" aria-label="Dependencies from the controller through Worker to the services that store showtimes and tickets." %}
+{% plantuml aria-label="Dependencies from the controller through Worker to the services that store showtimes and tickets." %}
 @startuml
 skinparam componentStyle rectangle
 skinparam shadowing false
@@ -122,7 +122,7 @@ This time we'll start at the top of the diagram. Which API do we call first?
 
 In [Part 2]({% post_url en/2025-05-01-backend-design-2-en %}), we drew a sequence diagram showing what the frontend and backend do when an administrator adds showtimes. Here's the REST API we came up with, updated to reflect the design from Part 3.
 
-{% plantuml style="max-width: 100%" aria-label="The frontend retrieves movies, theaters, and existing showtimes, then requests new showtimes." %}
+{% plantuml aria-label="The frontend retrieves movies, theaters, and existing showtimes, then requests new showtimes." %}
 @startuml
 hide footbox
 participant Frontend
@@ -177,7 +177,7 @@ class ShowtimeCreationController {
 
 That's it. We haven't written the code to look up movies yet, so for now we return a value we've chosen in advance. Code that stands in for the real implementation and returns a prepared response like this is called a stub.
 
-{% plantuml style="max-width: 100%" aria-label="For the same request, the controller first returns an empty array. The finished implementation returns the list from MoviesService." %}
+{% plantuml aria-label="For the same request, the controller first returns an empty array. The finished implementation returns the list from MoviesService." %}
 @startuml
 hide footbox
 participant "Shell script" as Script

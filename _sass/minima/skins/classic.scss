@@ -2,5 +2,18 @@
 
 @forward "minima/skins/auto" with (
   $color-scheme-auto: false,
-  $color-scheme-dark: false
+  $color-scheme-dark: false,
+  $lm-background-color: #fcfaf5,
+  $lm-text-color: #203832,
+  $lm-brand-color: #596b60,
+  $lm-brand-color-light: #d6dfd5,
+  $lm-brand-color-dark: #174b42,
+  $lm-link-base-color: #17685b,
+  $lm-link-visited-color: #435c58,
+  $lm-link-hover-color: #974621,
+  $lm-code-background-color: #edf1eb,
+  $lm-table-text-color: #344c44,
+  $lm-table-zebra-color: #f1f4ed,
+  $lm-table-header-bg-color: #e4ece3,
+  $lm-table-header-border: #ccd9cc
 );

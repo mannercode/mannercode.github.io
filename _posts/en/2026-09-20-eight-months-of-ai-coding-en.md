@@ -49,7 +49,7 @@ Work had been done, but it had not been done properly. It was like a house suppo
 
 The system was also far too complex for the size of the team. One lead and two developers were building all eight applications and servers shown below.
 
-<div style="max-width:100%;overflow-x:auto;" role="region" aria-label="Legacy system architecture" tabindex="0" markdown="1">
+<div class="diagram-scroll" role="region" aria-label="Legacy system architecture" tabindex="0" markdown="1">
 
 {% plantuml %}
 @startuml

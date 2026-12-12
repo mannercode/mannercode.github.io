@@ -17,7 +17,7 @@ In the previous article, `ShowtimeCreationService` was doing too much, so we mov
 
 Those names are a mouthful. I'll call them Worker, Validator, and ShowtimeCreator for short. Let's pick up the sequence diagram from Part 3 just after the request passes validation.
 
-{% plantuml style="max-width: 100%" aria-label="ShowtimeCreator creates the showtimes and then generates the tickets." %}
+{% plantuml aria-label="ShowtimeCreator creates the showtimes and then generates the tickets." %}
 @startuml
 hide footbox
 participant Worker
@@ -36,7 +36,7 @@ After all that refactoring, ShowtimeCreator still has two jobs. **Why does a ser
 
 Let's go back to our original use case diagram.
 
-{% plantuml style="max-width: 100%" aria-label="When an administrator creates a showtime, the system generates the tickets." %}
+{% plantuml aria-label="When an administrator creates a showtime, the system generates the tickets." %}
 @startuml
 left to right direction
 actor "Administrator" as administrator
@@ -64,7 +64,7 @@ As developers, we think of creating showtimes and generating tickets as two sepa
 
 If your instincts as a developer are still telling you to refactor, let's give it a try. We'll move the ticket generation code out of ShowtimeCreator and into `TicketBulkCreatorService`, or TicketCreator for short.
 
-{% plantuml style="max-width: 100%" aria-label="Worker passes the showtimes returned by ShowtimeCreator to TicketCreator to generate the tickets." %}
+{% plantuml aria-label="Worker passes the showtimes returned by ShowtimeCreator to TicketCreator to generate the tickets." %}
 @startuml
 hide footbox
 participant Worker
@@ -90,7 +90,7 @@ TicketCreator calls `TheatersService` to fetch the theater's seat map. If `Theat
 
 In a microservices architecture, teams sometimes use a message broker to keep failures like this from spreading. Since we've already split the two services, let's try having them communicate asynchronously. ShowtimeCreator publishes an event once it has created the showtimes. TicketCreator receives the event and generates the tickets.
 
-{% plantuml style="max-width: 100%" aria-label="When ShowtimeCreator publishes the event, Worker still has no word on whether ticket generation succeeded." %}
+{% plantuml aria-label="When ShowtimeCreator publishes the event, Worker still has no word on whether ticket generation succeeded." %}
 @startuml
 hide footbox
 participant Worker

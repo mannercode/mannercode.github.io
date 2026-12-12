@@ -17,7 +17,7 @@ translation_key: backend-design-3.5
 
 이름이 길어서 각각 Worker, Validator, ShowtimeCreator라고 부르겠다. 3편의 시퀀스 다이어그램에서 Validator의 검사를 통과한 다음에 무슨 일이 일어나는지 보자.
 
-{% plantuml style="max-width: 100%" aria-label="ShowtimeCreator가 상영시간과 티켓을 차례로 생성한다." %}
+{% plantuml aria-label="ShowtimeCreator가 상영시간과 티켓을 차례로 생성한다." %}
 @startuml
 hide footbox
 participant Worker
@@ -36,7 +36,7 @@ deactivate ShowtimeCreator
 
 이럴 때는 처음에 그렸던 유스케이스 다이어그램을 다시 보자.
 
-{% plantuml style="max-width: 100%" aria-label="관리자가 상영시간을 등록하면 시스템이 티켓을 생성한다." %}
+{% plantuml aria-label="관리자가 상영시간을 등록하면 시스템이 티켓을 생성한다." %}
 @startuml
 left to right direction
 actor "관리자" as administrator
@@ -64,7 +64,7 @@ CreateShowtimes ..> GenerateTickets
 
 그래도 개발자 본능을 거스를 수 없다면 리팩토링을 해 보자. ShowtimeCreator에서 티켓을 생성하는 부분을 떼어 내서 `TicketBulkCreatorService`(이하 TicketCreator)를 만든다.
 
-{% plantuml style="max-width: 100%" aria-label="Worker가 ShowtimeCreator에서 받은 상영시간을 TicketCreator에 넘겨 티켓을 생성한다." %}
+{% plantuml aria-label="Worker가 ShowtimeCreator에서 받은 상영시간을 TicketCreator에 넘겨 티켓을 생성한다." %}
 @startuml
 hide footbox
 participant Worker
@@ -90,7 +90,7 @@ Worker <-- TicketCreator: 생성한 티켓 수
 
 MSA에서는 이런 장애 전파를 줄이기 위해 메시지 브로커를 이용하기도 한다. 우리도 기왕 두 서비스를 분리했으니 비동기로 통신하게 해 보자. ShowtimeCreator가 상영시간을 생성하고 이벤트를 발행하면 TicketCreator가 이 이벤트를 받아서 티켓을 생성한다.
 
-{% plantuml style="max-width: 100%" aria-label="상영시간 생성 이벤트가 발행된 시점에 Worker는 아직 티켓 생성 결과를 모른다." %}
+{% plantuml aria-label="상영시간 생성 이벤트가 발행된 시점에 Worker는 아직 티켓 생성 결과를 모른다." %}
 @startuml
 hide footbox
 participant Worker

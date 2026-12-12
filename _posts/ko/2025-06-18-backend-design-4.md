@@ -15,7 +15,7 @@ translation_key: backend-design-4
 
 3편의 시퀀스 다이어그램을 보면 서비스들이 어떤 순서로 호출되는지 알 수 있다. 이번에는 각 서비스가 어떤 서비스에 의존하는지 한눈에 볼 수 있도록 컴포넌트 다이어그램을 그려 보자. 상영시간과 티켓을 생성하는 부분만 남기고, 이름은 3.5편에서처럼 줄여 썼다.
 
-{% plantuml style="max-width: 100%" aria-label="Controller에서 Worker를 거쳐 상영시간과 티켓을 저장하는 서비스까지의 의존 관계" %}
+{% plantuml aria-label="Controller에서 Worker를 거쳐 상영시간과 티켓을 저장하는 서비스까지의 의존 관계" %}
 @startuml
 skinparam componentStyle rectangle
 skinparam shadowing false
@@ -122,7 +122,7 @@ await ticketCreator.bulkCreateTickets(showtimes, transactionId)
 
 [2편]({% post_url ko/2025-05-01-backend-design-2 %})에서 관리자가 상영시간을 등록하는 과정을 프론트엔드와 백엔드로 나눠서 시퀀스 다이어그램을 그렸다. 그때 정한 REST API에 3편의 설계를 반영하면 다음과 같다.
 
-{% plantuml style="max-width: 100%" aria-label="영화와 극장, 기존 상영시간을 조회한 후 상영시간 생성을 요청한다." %}
+{% plantuml aria-label="영화와 극장, 기존 상영시간을 조회한 후 상영시간 생성을 요청한다." %}
 @startuml
 hide footbox
 participant Frontend
@@ -177,7 +177,7 @@ class ShowtimeCreationController {
 
 이게 전부다. 아직 영화 목록을 조회하는 기능이 없으니까 일단 정해 놓은 값을 돌려준다. 이렇게 실제 구현을 대신해서 미리 준비한 값을 반환하는 코드를 스텁(stub)이라고 한다.
 
-{% plantuml style="max-width: 100%" aria-label="같은 영화 목록 요청에 처음에는 Controller가 빈 배열을, 구현 후에는 MoviesService에서 조회한 목록을 반환한다." %}
+{% plantuml aria-label="같은 영화 목록 요청에 처음에는 Controller가 빈 배열을, 구현 후에는 MoviesService에서 조회한 목록을 반환한다." %}
 @startuml
 hide footbox
 participant "셸 스크립트" as Script
