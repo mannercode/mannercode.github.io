@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="408" viewBox="0 0 600 340"
+     role="img" aria-labelledby="title desc" xml:lang="ko">
+  <title id="title">결제 서비스에서 장부를 하나로 합친다면?</title>
+  <desc id="desc">결제 서비스 안에서 장부 다섯 개를 하나로 합쳐도 환불 내역 조회 API가 그대로라면,
+    정산 서비스에서 오늘 환불한 금액을 합산하는 기능은 고칠 필요가 없다.</desc>
+  <defs>
+    <style>
+      svg { font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; font-size: 23px; fill: #203748; }
+      .heading { font-size: 25px; font-weight: 700; }
+      .count { font-weight: 600; text-anchor: middle; }
+      .line { fill: none; stroke: #337d70; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+    <g id="ledger">
+      <rect width="34" height="48" rx="4" fill="#f2f6f6" stroke="#9cafb6" stroke-width="1.5"/>
+      <path d="M9 1 V47" stroke="#b7c7cb" stroke-width="1.5"/>
+      <path d="M-2 13 H4 M-2 35 H4" fill="none" stroke="#627c87" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <g id="unchanged">
+      <path d="M0 -7 L7 0 20 -16" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="30" fill="currentColor" font-weight="600">그대로</text>
+    </g>
+  </defs>
+
+  <rect width="600" height="340" fill="#fff"/>
+  <rect x="12" y="10" width="576" height="202" rx="9" fill="#fff" stroke="#56887c" stroke-width="1.8"/>
+  <text x="34" y="45" class="heading">결제 서비스에서 장부를 합친다면?</text>
+  <g transform="translate(0 64)">
+    <use href="#ledger" x="49"/>
+    <use href="#ledger" x="95"/>
+    <use href="#ledger" x="141"/>
+    <use href="#ledger" x="187"/>
+    <use href="#ledger" x="233"/>
+    <path class="line" d="M320 24 H390 M378 12 L390 24 378 36"/>
+    <use href="#ledger" x="446"/>
+  </g>
+  <g class="count">
+    <text x="158" y="144">장부 5개</text>
+    <text x="463" y="144">장부 1개</text>
+  </g>
+  <path fill="#28695d" d="M11 161 H589 V203 Q589 213 579 213 H21 Q11 213 11 203 Z"/>
+  <text x="34" y="195" class="heading" fill="#fff">환불 내역 조회 API</text>
+  <use href="#unchanged" x="471" y="195" color="#fff"/>
+
+  <path class="line" d="M300 213 V241"/>
+  <rect x="12" y="241" width="576" height="89" rx="9" fill="#f2f8f6" stroke="#56887c" stroke-width="1.8"/>
+  <text x="34" y="277" class="heading">정산 서비스</text>
+  <text x="34" y="312">오늘 환불한 금액을 합산</text>
+  <use href="#unchanged" x="471" y="293" color="#28695d"/>
+</svg>

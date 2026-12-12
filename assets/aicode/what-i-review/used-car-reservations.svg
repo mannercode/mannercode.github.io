@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="704" height="572" viewBox="0 0 640 520"
+     role="img" aria-labelledby="title desc" xml:lang="ko">
+  <title id="title">중고차 목록의 상향식 구현 순서</title>
+  <desc id="desc">아래에서 위로 읽는다. cars 테이블에 테슬라와 폴스타가 한 대씩 등록돼 있다. 테슬라는 예약 중이다. GET /cars는 폴스타 한 대만 반환한다.</desc>
+  <defs>
+    <style>
+      svg { font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; fill: #203748; font-size: 25px; }
+      .heading { font-size: 28px; font-weight: 700; }
+      .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+      .step { font-size: 23px; font-weight: 700; fill: #fff; text-anchor: middle; }
+      .match { fill: #20685a; font-weight: 700; }
+      .rule { fill: none; stroke: #b9cdd1; stroke-width: 1.5; }
+    </style>
+    <clipPath id="table"><rect x="74" y="345" width="546" height="153" rx="10"/></clipPath>
+  </defs>
+  <rect width="640" height="520" fill="#fff"/>
+  <path d="M35 287V205m-9 10 9-10 9 10M35 148V69m-9 10 9-10 9 10"
+        stroke="#337d70" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <g fill="#337d70">
+    <circle cx="35" cy="313" r="19"/><circle cx="35" cy="176" r="19"/><circle cx="35" cy="40" r="19"/>
+  </g>
+  <g class="step">
+    <text x="35" y="321">1</text><text x="35" y="184">2</text><text x="35" y="48">3</text>
+  </g>
+  <text x="35" y="372" text-anchor="middle" font-size="23" fill="#435e6b">구현<tspan x="35" dy="28">순서</tspan></text>
+  <text x="74" y="322" class="heading"><tspan class="mono">cars</tspan> 테이블</text>
+  <g clip-path="url(#table)">
+    <rect x="74" y="345" width="546" height="51" fill="#edf2f4"/>
+    <rect x="74" y="447" width="546" height="51" fill="#e6f3ed"/>
+  </g>
+  <g class="rule">
+    <rect x="74" y="345" width="546" height="153" rx="10"/>
+    <path d="M74 396H620M74 447H620M170 345V498M396 345V498"/>
+  </g>
+  <g text-anchor="middle">
+    <g class="mono">
+      <text x="122" y="379">id</text><text x="283" y="379">brand</text><text x="508" y="379">reserved</text>
+    </g>
+    <text x="122" y="430">1</text><text x="283" y="430">테슬라</text><text x="508" y="430" class="mono">true</text>
+    <g class="match">
+      <text x="122" y="481">2</text><text x="283" y="481">폴스타</text><text x="508" y="481" class="mono">false</text>
+    </g>
+  </g>
+  <text x="74" y="185" class="heading">예약된 차는 목록에서 제외</text>
+  <rect x="74" y="207" width="546" height="63" rx="10" fill="#f1f7f4" stroke="#abccc2" stroke-width="1.5"/>
+  <text x="347" y="247" class="mono match" text-anchor="middle">WHERE reserved = false</text>
+  <text x="74" y="49" class="heading mono">GET /cars</text>
+  <text x="620" y="49" text-anchor="end" fill="#435e6b">상향식 개발</text>
+  <rect x="74" y="71" width="546" height="63" rx="10" fill="#e6f3ed" stroke="#abccc2" stroke-width="1.5"/>
+  <text x="347" y="112" class="match heading" text-anchor="middle">폴스타 한 대</text>
+</svg>

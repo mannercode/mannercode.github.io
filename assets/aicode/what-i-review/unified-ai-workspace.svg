@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="372" viewBox="0 0 600 310"
+     role="img" aria-labelledby="title desc" xml:lang="ko">
+  <title id="title">분리된 작업 공간과 통합된 작업 공간</title>
+  <desc id="desc">실제 프로젝트에서는 앱 담당 AI와 백엔드 담당 AI가 작업 게시판으로 요청과 결과를 주고받았다.
+    개선안에서는 한 AI가 같은 작업 공간에서 앱과 백엔드를 함께 수정하고 검증한다.</desc>
+  <defs>
+    <style>
+      svg { font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; fill: #203748; }
+      .heading { font-size: 26px; font-weight: 700; }
+      .context { font-size: 23px; font-weight: 500; fill: #526877; }
+      .action { font-size: 23px; font-weight: 600; text-anchor: end; }
+      .node { font-size: 24px; font-weight: 600; text-anchor: middle; }
+      .icon, .arrows { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+    <g id="agent" class="icon">
+      <rect x="-16" y="-10" width="32" height="24" rx="6"/>
+      <path d="M0 -10V-16 M-16 -1h-4v6h4 M16 -1h4v6h-4 M-6 0v4 M6 0v4"/>
+      <circle cy="-17" r="2.5" fill="currentColor" stroke="none"/>
+    </g>
+    <g id="board" class="icon">
+      <rect x="-18" y="-15" width="36" height="30" rx="4"/>
+      <path d="M-18 -7H18 M-6 -7V14 M6 -7V14 M-14 -1h4 M-14 5h4 M-2 -1h4 M10 -1h4"/>
+    </g>
+    <g id="app" class="icon">
+      <rect x="-12" y="-18" width="24" height="36" rx="4"/>
+      <path d="M-4 -13h8 M-3 12h6"/>
+    </g>
+    <g id="backend" class="icon">
+      <rect x="-17" y="-16" width="34" height="13" rx="3"/>
+      <rect x="-17" y="3" width="34" height="13" rx="3"/>
+      <path d="M-11 -9.5h2 M-11 9.5h2 M2 -9.5h9 M2 9.5h9"/>
+    </g>
+  </defs>
+
+  <rect width="600" height="310" fill="#fff"/>
+  <text x="12" y="31" class="heading">분리된 작업 공간<tspan class="context"> (실제 사례)</tspan></text>
+  <text x="588" y="31" class="action" fill="#435e6b">요청과 결과 공유</text>
+  <g class="node" color="#435e6b">
+    <g fill="#f2f6f6" stroke="#9cafb6" stroke-width="1.6">
+      <rect x="12" y="48" width="166" height="90" rx="9"/>
+      <rect x="422" y="48" width="166" height="90" rx="9"/>
+    </g>
+    <use href="#agent" x="95" y="80"/>
+    <text x="95" y="122">앱 담당 AI</text>
+    <use href="#board" x="300" y="79"/>
+    <text x="300" y="122">작업 게시판</text>
+    <use href="#agent" x="505" y="80"/>
+    <text x="505" y="122">백엔드 담당 AI</text>
+    <path class="arrows" d="M191 79H268 M199 72l-8 7 8 7 M260 72l8 7-8 7
+                            M332 79H409 M340 72l-8 7 8 7 M401 72l8 7-8 7"/>
+  </g>
+
+  <text x="12" y="190" class="heading">통합된 작업 공간<tspan class="context"> (개선안)</tspan></text>
+  <text x="588" y="190" class="action" fill="#28695d">함께 수정·검증</text>
+  <g class="node" color="#28695d">
+    <rect x="12" y="207" width="576" height="90" rx="9" fill="#e6f3ed" stroke="#87afa4" stroke-width="1.6"/>
+    <use href="#app" x="95" y="238"/>
+    <text x="95" y="281">앱</text>
+    <use href="#agent" x="300" y="239"/>
+    <text x="300" y="281">한 AI</text>
+    <use href="#backend" x="505" y="238"/>
+    <text x="505" y="281">백엔드</text>
+    <path class="arrows" d="M265 238H125l8-7 M125 238l8 7 M335 238H470l-8-7 M470 238l-8 7"/>
+  </g>
+</svg>

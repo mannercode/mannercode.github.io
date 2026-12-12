@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="704" height="484" viewBox="0 0 640 440"
+     role="img" aria-labelledby="title desc" xml:lang="ko">
+  <title id="title">중고차 목록의 하향식 개발 순서</title>
+  <desc id="desc">예약된 차는 목록에서 빼기로 정한다. 테슬라를 예약했을 때 폴스타 한 대만 나오는지 확인하는 테스트를 작성한다. 그다음 예약 여부를 저장할 방식을 정한다.</desc>
+  <defs>
+    <style>
+      svg { font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; fill: #203748; font-size: 25px; }
+      .heading { font-size: 28px; font-weight: 700; }
+      .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
+      .step { font-size: 23px; font-weight: 700; fill: #fff; text-anchor: middle; }
+      .box { stroke: #b9cdd1; stroke-width: 1.5; }
+      .green { fill: #20685a; font-weight: 700; }
+    </style>
+  </defs>
+  <rect width="640" height="440" fill="#fff"/>
+  <path d="M35 70V145m-9-10 9 10 9-10 M35 201V295m-9-10 9 10 9-10"
+        stroke="#337d70" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <g fill="#287464">
+    <circle cx="35" cy="40" r="19"/><circle cx="35" cy="175" r="19"/><circle cx="35" cy="326" r="19"/>
+  </g>
+  <g class="step">
+    <text x="35" y="48">1</text><text x="35" y="183">2</text><text x="35" y="334">3</text>
+  </g>
+  <text x="74" y="49" class="heading">기획자와 요구사항 결정</text>
+  <text x="620" y="49" text-anchor="end" fill="#435e6b">하향식 개발</text>
+  <rect x="74" y="71" width="546" height="63" rx="10" fill="#f1f6f5" stroke="#9fc5b9" stroke-width="1.5"/>
+  <text x="347" y="112" text-anchor="middle">예약된 차는 목록에서 제외한다.</text>
+  <text x="74" y="185" class="heading"><tspan class="mono">GET /cars</tspan> 테스트 작성</text>
+  <rect x="74" y="205" width="546" height="90" fill="#fff" rx="9" class="box"/>
+  <rect x="76" y="250" width="542" height="43" fill="#e6f3ed" rx="6"/>
+  <g text-anchor="middle">
+    <text x="141" y="236" fill="#435e6b">조건</text>
+    <text x="141" y="280" fill="#435e6b">기대 결과</text>
+    <text x="413" y="236">두 대 중 테슬라 예약</text>
+    <text x="413" y="280" class="green">폴스타 한 대만 반환</text>
+  </g>
+  <path d="M207 205V295M74 250H620" class="box" fill="none"/>
+  <text x="74" y="336" class="heading">예약 여부를 저장할 방법 결정</text>
+  <rect x="74" y="356" width="546" height="63" rx="10" fill="#edf2f4" class="box"/>
+  <text x="347" y="397" text-anchor="middle"><tspan class="mono">cars</tspan> 테이블에 <tspan class="mono">reserved</tspan> 필드 추가</text>
+</svg>

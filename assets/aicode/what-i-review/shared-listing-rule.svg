@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="510" viewBox="0 0 600 425"
+     role="img" aria-labelledby="title desc" xml:lang="ko">
+  <title id="title">예약된 차가 계속 보이는 이유</title>
+  <desc id="desc">판매 담당자와 검색 담당자가 서로 상대방이 매물 공개 조건을 수정하리라 생각했다. 검색에서 판매 완료된 차만 거른 탓에 이미 예약된 테슬라가 검색 결과와 새 매물 알림에 모두 나타난다.</desc>
+  <defs>
+    <style>
+      svg { font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; fill: #203748; font-size: 23px; }
+      .head { font-size: 25px; font-weight: 700; }
+      .bold { font-weight: 600; }
+      .center { text-anchor: middle; }
+      .arrow { fill: none; stroke: #547280; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+      .icon { stroke-width: 2.8; fill: none; stroke: #295b68; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+    <g id="wheel">
+      <circle r="13" fill="#203748"/>
+      <circle r="7" fill="#eef2f4"/>
+      <circle r="3.5" fill="#657e8b"/>
+    </g>
+    <g id="tesla">
+      <path d="M4 41L7 28 22 25C37 19 47 8 71 8C88 8 95 15 110 25Q136 28 140 37L141 46 128 49H14L3 46Z" fill="#d8603e"/>
+      <path d="M25 25C44 17 51 11 70 11C84 11 92 16 104 25Z" fill="#244255"/>
+      <path d="M62 10 59 26H63L65 10Z" fill="#d8603e"/>
+      <path d="M5 40L138 41 140 46 125 49H15L4 46Z" fill="#ab412d"/>
+      <path d="M6 29H19L15 33H5Z" fill="#8d3025"/>
+      <path d="M120 30L134 33 138 37 128 36Z" fill="#fff7d0"/>
+      <path d="M36 30h7m24 0h7" stroke="#fff1da" stroke-width="2.5" stroke-linecap="round"/>
+      <use href="#wheel" x="29" y="46"/><use href="#wheel" x="114" y="46"/>
+    </g>
+  </defs>
+  <rect width="600" height="425" fill="#fff"/>
+  <g class="center">
+    <text x="148" y="34" fill="#246858" class="head">판매 담당자</text>
+    <text x="452" y="34" fill="#305474" class="head">검색 담당자</text>
+    <path d="M12 72Q12 58 26 58H133L148 45 163 58H271Q285 58 285 72V106Q285 120 271 120H26Q12 120 12 106Z" fill="#e6f3ed" stroke="#8ebfb0" stroke-width="1.6"/>
+    <path d="M315 72Q315 58 329 58H437L452 45 467 58H574Q588 58 588 72V106Q588 120 574 120H329Q315 120 315 106Z" fill="#edf3fa" stroke="#a5bbcf" stroke-width="1.6"/>
+    <text x="148" y="98">검색 쪽에서 고치겠지.</text>
+    <text x="452" y="98">판매 쪽에서 고치겠지.</text>
+    <path d="M148 120V135Q148 145 158 145H442Q452 145 452 135V120M300 145V169m-8-9 8 9 8-9" class="arrow"/>
+    <rect x="64" y="175" width="472" height="89" rx="10" fill="#fff4e8" stroke="#d39466" stroke-width="1.8"/>
+    <text x="300" y="209" fill="#963f1d" class="head">아무도 고치지 않은 매물 공개 조건</text>
+    <text x="300" y="245">‘판매 완료’만 거르고 ‘예약 중’은 보여 준다.</text>
+    <path d="M300 265V283M148 299V292Q148 283 158 283H442Q452 283 452 292V299M140 291l8 9 8-9M444 291l8 9 8-9" class="arrow"/>
+  </g>
+  <rect x="12" y="306" width="273" height="108" rx="10" fill="#f4f7f8" stroke="#b2c4cb" stroke-width="1.5"/>
+  <rect x="315" y="306" width="273" height="108" rx="10" fill="#f4f7f8" stroke="#b2c4cb" stroke-width="1.5"/>
+  <g class="icon">
+    <circle cx="91" cy="334" r="10"/><path d="M98 341l8 8"/>
+    <path d="M365 344H391Q387 341 387 333A9 9 0 0 0 369 333Q369 341 365 344ZM375 349q3 4 6 0M378 322v-2"/>
+  </g>
+  <text x="119" y="345" class="head">검색 결과</text>
+  <text x="405" y="345" class="head">새 매물 알림</text>
+  <g id="reserved" transform="translate(40 0)">
+    <use href="#tesla" transform="translate(22 361) scale(.66)"/>
+    <text x="128" y="393" class="bold">테슬라</text>
+  </g>
+  <use href="#reserved" x="303"/>
+</svg>

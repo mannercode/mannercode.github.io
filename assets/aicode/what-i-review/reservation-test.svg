@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="480" viewBox="0 0 600 400"
+     role="img" aria-labelledby="title desc" xml:lang="ko">
+  <title id="title">판매자의 다른 매물까지 사라지는 버그를 잡는 테스트</title>
+  <desc id="desc">테슬라를 예약하자 그 판매자의 매물이 전부 사라진다. 차가 한 대면 빈 목록이 맞으니 테스트가 통과한다. 같은 판매자의 폴스타가 있어야 이 버그를 발견한다.</desc>
+  <defs>
+    <style>
+      svg { font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; fill: #203748; font-size: 23px; }
+      .head { font-size: 25px; font-weight: 700; }
+      .bold { font-weight: 600; }
+      .center { text-anchor: middle; }
+      .rule { fill: none; stroke: #b9cdd1; stroke-width: 1.5; }
+    </style>
+    <g id="wheel">
+      <circle r="13" fill="#203748"/>
+      <circle r="7" fill="#eef2f4"/>
+      <circle r="3.5" fill="#657e8b"/>
+    </g>
+    <g id="tesla">
+      <path d="M4 41L7 28 22 25C37 19 47 8 71 8C88 8 95 15 110 25Q136 28 140 37L141 46 128 49H14L3 46Z" fill="#d8603e"/>
+      <path d="M25 25C44 17 51 11 70 11C84 11 92 16 104 25Z" fill="#244255"/>
+      <path d="M62 10 59 26H63L65 10Z" fill="#d8603e"/>
+      <path d="M5 40L138 41 140 46 125 49H15L4 46Z" fill="#ab412d"/>
+      <path d="M6 29H19L15 33H5Z" fill="#8d3025"/>
+      <path d="M120 30L134 33 138 37 128 36Z" fill="#fff7d0"/>
+      <path d="M36 30h7m24 0h7" stroke="#fff1da" stroke-width="2.5" stroke-linecap="round"/>
+      <use href="#wheel" x="29" y="46"/><use href="#wheel" x="114" y="46"/>
+    </g>
+    <g id="polestar">
+      <path d="M4 44V23L18 20 43 6H81Q88 6 108 22L135 25 140 29V46H11Z" fill="#287c82"/>
+      <path d="M23 21L45 9H80L85 10 101 22Z" fill="#203748"/>
+      <path d="M61 8 60 22H64L65 8Z" fill="#55969c"/>
+      <path d="M4 40L140 39V46L127 50H13L4 47Z" fill="#203748"/>
+      <path d="M4 26H17V30H4Z" fill="#ffae74"/>
+      <path d="M119 27H137L139 31H124Z" fill="#fffae2"/>
+      <path d="M38 27h7m24 0h7" stroke="#d5f0ee" stroke-width="2.5" stroke-linecap="round"/>
+      <use href="#wheel" x="29" y="46"/><use href="#wheel" x="114" y="46"/>
+    </g>
+  </defs>
+  <rect width="600" height="400" fill="#fff"/>
+  <text x="12" y="32" class="head">판매자의 다른 매물까지 목록에서 사라진다면?</text>
+  <rect x="12" y="51" width="576" height="54" rx="8" fill="#edf2f4"/>
+  <rect x="12" y="96" width="576" height="9" fill="#edf2f4"/>
+  <path d="M143 51V388M364 51V388M12 105H588M12 237H588M12 288H588M12 339H588" class="rule"/>
+  <rect x="12" y="51" width="576" height="337" rx="8" class="rule"/>
+  <g class="center">
+    <g class="head">
+      <text x="253" y="86">한 대로 테스트</text>
+      <text x="476" y="86">두 대로 테스트</text>
+    </g>
+    <g class="bold" fill="#435e6b">
+      <text x="77" y="163">한 판매자의</text>
+      <text x="77" y="193">매물</text>
+      <text x="77" y="271">기대 결과</text>
+      <text x="77" y="322">실제 결과</text>
+      <text x="77" y="373">테스트</text>
+    </g>
+    <use href="#tesla" transform="translate(203 114) scale(.70)"/>
+    <use href="#tesla" transform="translate(372 114) scale(.70)"/>
+    <use href="#polestar" transform="translate(479 114) scale(.70)"/>
+    <text x="253" y="185">테슬라</text>
+    <text x="422" y="185">테슬라</text>
+    <text x="529" y="185">폴스타</text>
+    <text x="253" y="217" fill="#a43d24" class="bold">예약 중</text>
+    <text x="422" y="217" fill="#a43d24" class="bold">예약 중</text>
+    <text x="529" y="217" fill="#216d61" class="bold">판매 중</text>
+    <text x="253" y="271">빈 목록</text>
+    <text x="476" y="271" class="bold">폴스타 한 대</text>
+    <text x="253" y="322">빈 목록</text>
+    <text x="476" y="322" class="bold" fill="#a43d24">빈 목록</text>
+    <g class="head" transform="translate(0 35)">
+      <rect x="145" y="306" width="217" height="45" rx="6" fill="#e6f3ed"/>
+      <rect x="366" y="306" width="220" height="45" rx="6" fill="#fff0e9"/>
+      <path d="M211 329l8 8 15-18" fill="none" stroke="#216d61" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M439 320l17 17m0-17-17 17" fill="none" stroke="#aa432c" stroke-width="4" stroke-linecap="round"/>
+      <text x="270" y="338" fill="#216d61">통과</text>
+      <text x="493" y="338" fill="#a43d24">실패</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="438" viewBox="0 0 600 365"
+     role="img" aria-labelledby="title desc" xml:lang="ko">
+  <title id="title">구매자와 판매자가 보는 중고차 목록</title>
+  <desc id="desc">판매자가 등록한 두 대 중 테슬라를 예약했다. 구매자가 검색하면 폴스타만 보이지만, 판매자의 내 매물에는 예약 중인 테슬라도 보인다.</desc>
+  <defs>
+    <style>
+      svg { font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; fill: #203748; font-size: 23px; }
+      .head { font-size: 25px; font-weight: 700; }
+      .bold { font-weight: 600; }
+      .center { text-anchor: middle; }
+      .frame { fill: white; stroke: #91a8b0; stroke-width: 1.8; }
+      .icon { fill: none; stroke: #fff; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+    <g id="wheel">
+      <circle r="13" fill="#203748"/>
+      <circle r="7" fill="#eef2f4"/>
+      <circle r="3.5" fill="#657e8b"/>
+    </g>
+    <g id="tesla">
+      <path d="M4 41L7 28 22 25C37 19 47 8 71 8C88 8 95 15 110 25Q136 28 140 37L141 46 128 49H14L3 46Z" fill="#d8603e"/>
+      <path d="M25 25C44 17 51 11 70 11C84 11 92 16 104 25Z" fill="#244255"/>
+      <path d="M62 10 59 26H63L65 10Z" fill="#d8603e"/>
+      <path d="M5 40L138 41 140 46 125 49H15L4 46Z" fill="#ab412d"/>
+      <path d="M6 29H19L15 33H5Z" fill="#8d3025"/>
+      <path d="M120 30L134 33 138 37 128 36Z" fill="#fff7d0"/>
+      <path d="M36 30h7m24 0h7" stroke="#fff1da" stroke-width="2.5" stroke-linecap="round"/>
+      <use href="#wheel" x="29" y="46"/><use href="#wheel" x="114" y="46"/>
+    </g>
+    <g id="polestar">
+      <path d="M4 44V23L18 20 43 6H81Q88 6 108 22L135 25 140 29V46H11Z" fill="#287c82"/>
+      <path d="M23 21L45 9H80L85 10 101 22Z" fill="#203748"/>
+      <path d="M61 8 60 22H64L65 8Z" fill="#55969c"/>
+      <path d="M4 40L140 39V46L127 50H13L4 47Z" fill="#203748"/>
+      <path d="M4 26H17V30H4Z" fill="#ffae74"/>
+      <path d="M119 27H137L139 31H124Z" fill="#fffae2"/>
+      <path d="M38 27h7m24 0h7" stroke="#d5f0ee" stroke-width="2.5" stroke-linecap="round"/>
+      <use href="#wheel" x="29" y="46"/><use href="#wheel" x="114" y="46"/>
+    </g>
+  </defs>
+  <rect width="600" height="365" fill="#fff"/>
+  <text x="12" y="33" class="head">구매자</text>
+  <text x="313" y="33" class="head">판매자</text>
+  <rect x="12" y="53" width="275" height="300" rx="13" class="frame"/>
+  <rect x="313" y="53" width="275" height="300" rx="13" class="frame"/>
+  <path d="M12 110V65Q12 53 24 53H275Q287 53 287 65V110Z" fill="#29695e"/>
+  <path d="M313 110V65Q313 53 325 53H576Q588 53 588 65V110Z" fill="#31536d"/>
+  <g class="icon">
+    <circle cx="41" cy="79" r="10"/><path d="M49 87l8 8"/>
+    <circle cx="343" cy="75" r="7"/><path d="M330 94q1-10 13-10t13 10"/>
+  </g>
+  <g fill="#fff" class="head">
+    <text x="71" y="91">검색 결과</text>
+    <text x="372" y="91">내 매물</text>
+  </g>
+  <g fill="#fff" text-anchor="end">
+    <text x="268" y="90">1대</text>
+    <text x="569" y="90">2대</text>
+  </g>
+  <g id="listing">
+    <use href="#polestar" transform="translate(22 146) scale(.67)"/>
+    <text x="129" y="162" class="bold">폴스타</text>
+    <text x="129" y="197" fill="#216d61">판매 중</text>
+  </g>
+  <use href="#listing" x="301"/>
+  <path d="M28 231H271M329 231H572" stroke="#d4dfdc" stroke-width="1.6"/>
+  <use href="#tesla" transform="translate(323 268) scale(.67)"/>
+  <text x="430" y="284" class="bold">테슬라</text>
+  <text x="430" y="319" fill="#a43d24" class="bold">예약 중</text>
+</svg>
