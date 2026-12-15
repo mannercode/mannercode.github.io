@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="704" height="484" viewBox="0 0 640 440"
+     role="img" aria-labelledby="title desc" xml:lang="ko">
+  <title id="title">등록한 차가 목록에 나오는지 네 번 확인하는 예</title>
+  <desc id="desc">GET /cars를 테스트하면 CarsController, CarsService, CarsRepository의 getCars()가
+    차례로 호출된다. Repository가 DB에서 조회한 결과를 Service와 Controller가 그대로 반환한다.
+    각 메서드에서 같은 동작을 확인하는 유닛 테스트 세 개가 중복된다.</desc>
+  <defs>
+    <style>
+      svg { font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+            font-size: 24px; fill: #203748; text-anchor: middle; }
+      .heading { font-size: 28px; font-weight: 700; }
+      .label { font-size: 25px; font-weight: 700; }
+      .code { font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-weight: 600; }
+      .method { fill: #f3f7f8; stroke: #b9cdd1; stroke-width: 1.6; }
+      .call, .test { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .call { stroke: #337d70; stroke-width: 3.5; }
+      .test { stroke: #b06531; stroke-width: 3; }
+    </style>
+    <path id="down" class="call" d="M0 0V26m-8-8 8 8 8-8"/>
+    <path id="across" class="test" d="M0 0h30m-8-8 8 8-8 8"/>
+    <rect id="method" class="method" width="392" height="62" rx="10"/>
+  </defs>
+  <rect width="640" height="440" fill="white"/>
+  <text x="320" y="42" class="heading">등록한 차가 목록에 나오는지 네 번 확인한다</text>
+
+  <!-- A single API test runs the entire chain. -->
+  <rect x="14" y="69" width="160" height="62" rx="10" fill="#28695d"/>
+  <text x="94" y="109" class="label" fill="#fff">API 테스트</text>
+  <path class="call" d="M181 100h43m-9-9 9 9-9 9"/>
+  <rect x="234" y="69" width="392" height="62" rx="10" fill="#e6f3ed" stroke="#6fa898" stroke-width="1.8"/>
+  <text x="430" y="109" class="code" font-size="28" fill="#20685a">GET /cars</text>
+
+  <use href="#down" x="430" y="136"/>
+  <use href="#method" x="234" y="167"/>
+  <text x="430" y="206" class="code">CarsController.getCars()</text>
+  <use href="#down" x="430" y="234"/>
+  <use href="#method" x="234" y="265"/>
+  <text x="430" y="304" class="code">CarsService.getCars()</text>
+  <use href="#down" x="430" y="332"/>
+  <use href="#method" x="234" y="363"/>
+  <text x="430" y="402" class="code">CarsRepository.getCars()</text>
+
+  <!-- Three separate checks of the same behavior, each at its own entry point. -->
+  <rect x="14" y="229" width="160" height="134" rx="10" fill="#fff4e8" stroke="#d6a67b" stroke-width="1.6"/>
+  <g class="label" fill="#914a20">
+    <text x="94" y="266">중복된</text>
+    <text x="94" y="304">유닛 테스트</text>
+    <text x="94" y="343" font-size="30">3개</text>
+  </g>
+  <path class="test" d="M174 296h20m0-98v196"/>
+  <use href="#across" x="194" y="198"/>
+  <use href="#across" x="194" y="296"/>
+  <use href="#across" x="194" y="394"/>
+</svg>

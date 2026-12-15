@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="704" height="572" viewBox="0 0 640 520"
      role="img" aria-labelledby="title desc" xml:lang="ko">
-  <title id="title">DB 스키마에서 중고차 목록 API까지</title>
-  <desc id="desc">위쪽 화살표는 구현 순서다. 먼저 cars.owner_id가 users.id를 참조하도록 DB 스키마를 정의한다.
-    다음으로 중고차 목록을 조회하는 백엔드 코드를 작성한다. Service는 Repository를 호출하고,
-    Repository는 차량과 회원 테이블을 조인해 소유자 정보를 함께 읽는다. 마지막으로 이 조회 기능을
-    GET /cars에 연결한다. 응답 예시에는 아반떼와 그 소유자 김민수가 함께 들어간다.</desc>
+  <title id="title">중고차 목록의 상향식 개발 순서</title>
+  <desc id="desc">아래에서 위로 읽는다. 먼저 cars.owner_id가 users.id를 참조하도록 DB 스키마를 정의한다.
+    GET /cars를 구현해 차량 ID와 브랜드를 조회한다. 기획자와 의논한 뒤 두 테이블을 조인해
+    테슬라의 소유자 이름인 김민수도 함께 반환하도록 GET /cars를 수정한다.</desc>
   <defs>
     <style>
       svg { font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; fill: #203748; }
       .stage { font-size: 27px; font-weight: 700; }
       .note { font-size: 20px; fill: #435e6b; }
-      .field { font-size: 21px; }
+      .field { font-size: 23px; }
+      .field.code { font-size: 21px; }
       .value { font-size: 24px; font-weight: 600; }
       .code { font-family: "SFMono-Regular", Menlo, Consolas, monospace; }
       .key { fill: #20685a; font-weight: 700; }
@@ -23,6 +23,7 @@
       <path d="M2 1 L10 6 L2 11" fill="none" stroke="#337d70" stroke-width="2.5" stroke-linejoin="round"/>
     </marker>
     <clipPath id="response"><rect x="68" y="65" width="548" height="92" rx="9"/></clipPath>
+    <clipPath id="initial"><rect x="68" y="213" width="333" height="92" rx="9"/></clipPath>
     <clipPath id="cars"><rect x="68" y="346" width="284" height="128" rx="9"/></clipPath>
     <clipPath id="users"><rect x="416" y="346" width="200" height="128" rx="9"/></clipPath>
   </defs>
@@ -31,15 +32,15 @@
 
   <!-- The arrows show development order, from the schema up to the endpoint. -->
   <g class="arrow" marker-end="url(#arrowhead)">
-    <path d="M32 318 V226"/>
-    <path d="M32 178 V68"/>
+    <path d="M32 318 V216"/>
+    <path d="M32 168 V68"/>
   </g>
 
   <!-- 1. The two highlighted fields share the example owner ID. -->
   <g transform="translate(0 20)">
     <circle cx="32" cy="319" r="16" fill="#337d70"/>
     <text x="32" y="326" class="step">1</text>
-    <text x="68" y="328" class="stage">DB 스키마</text>
+    <text x="68" y="328" class="stage">DB 스키마 정의</text>
     <text x="32" y="359" class="note" text-anchor="middle">구현<tspan x="32" dy="24">순서</tspan></text>
     <g clip-path="url(#cars)">
       <rect x="68" y="346" width="284" height="44" fill="#edf2f4"/>
@@ -60,14 +61,14 @@
     <g text-anchor="middle">
       <g class="field code">
         <text x="94" y="416">id</text>
-        <text x="175" y="416">model</text>
+        <text x="175" y="416">brand</text>
         <text x="292" y="416" class="key">owner_id</text>
         <text x="451" y="416" class="key">id</text>
         <text x="551" y="416">name</text>
       </g>
       <g class="value">
         <text x="94" y="460">1</text>
-        <text x="175" y="460">아반떼</text>
+        <text x="175" y="460">테슬라</text>
         <text x="292" y="460" class="key">7</text>
         <text x="451" y="460" class="key">7</text>
         <text x="551" y="460">김민수</text>
@@ -77,31 +78,36 @@
     <path d="M353 450 H412" class="arrow" marker-end="url(#arrowhead)"/>
   </g>
 
-  <!-- 2. The service calls the repository to read the list data. -->
-  <circle cx="32" cy="199" r="16" fill="#337d70"/>
-  <text x="32" y="206" class="step">2</text>
-  <text x="68" y="208" class="stage">백엔드 조회 로직</text>
-  <text x="616" y="207" class="note" text-anchor="end">목록에 소유자 정보도 표시</text>
-  <g fill="#f1f7f4" stroke="#abccc2" stroke-width="1.4">
-    <rect x="68" y="226" width="214" height="74" rx="9"/>
-    <rect x="360" y="226" width="256" height="74" rx="9"/>
+  <!-- 2. The original response contains only vehicle data. -->
+  <circle cx="32" cy="189" r="16" fill="#337d70"/>
+  <text x="32" y="196" class="step">2</text>
+  <text x="68" y="198" class="stage"><tspan class="code">GET /cars</tspan> 구현</text>
+  <g clip-path="url(#initial)">
+    <rect x="68" y="213" width="333" height="42" fill="#edf2f4"/>
+  </g>
+  <g class="rule">
+    <rect x="68" y="213" width="333" height="92" rx="9"/>
+    <path d="M68 255 H401 M188 213 V305"/>
   </g>
   <g text-anchor="middle">
-    <text x="175" y="255" class="code key" font-size="23">Service</text>
-    <text x="175" y="284" class="note">중고차 목록 구성</text>
-    <text x="488" y="255" class="code key" font-size="23">Repository</text>
-    <text x="488" y="284" class="note">차량·소유자 함께 조회</text>
-    <text x="321" y="254" class="note">호출</text>
+    <g class="field">
+      <text x="128" y="242">차량 ID</text>
+      <text x="295" y="242">브랜드</text>
+    </g>
+    <g class="value">
+      <text x="128" y="289">1</text>
+      <text x="295" y="289">테슬라</text>
+    </g>
   </g>
-  <path d="M287 269 H354" class="arrow" marker-end="url(#arrowhead)"/>
 
-  <!-- 3. One sample row in the list response. -->
+  <!-- 3. The owner name is added after discussing the list with the planner. -->
   <circle cx="32" cy="41" r="16" fill="#337d70"/>
   <text x="32" y="48" class="step">3</text>
-  <text x="68" y="50" class="stage code">GET /cars</text>
-  <text x="616" y="49" class="note" text-anchor="end">중고차 목록 응답 예시</text>
+  <text x="68" y="50" class="stage">기획자와 의논한 뒤 <tspan class="code">GET /cars</tspan> 수정</text>
+  <text x="616" y="49" text-anchor="end" font-size="24" fill="#435e6b">상향식 개발</text>
   <g clip-path="url(#response)">
-    <rect x="68" y="65" width="548" height="42" fill="#e6f3ed"/>
+    <rect x="68" y="65" width="333" height="42" fill="#edf2f4"/>
+    <rect x="401" y="65" width="215" height="92" fill="#e6f3ed"/>
   </g>
   <g class="rule">
     <rect x="68" y="65" width="548" height="92" rx="9"/>
@@ -110,13 +116,13 @@
   <g text-anchor="middle">
     <g class="field">
       <text x="128" y="93">차량 ID</text>
-      <text x="295" y="93">모델명</text>
-      <text x="509" y="93">소유자</text>
+      <text x="295" y="93">브랜드</text>
+      <text x="509" y="93" class="key">소유자 이름</text>
     </g>
     <g class="value">
       <text x="128" y="141">1</text>
-      <text x="295" y="141">아반떼</text>
-      <text x="509" y="141">김민수</text>
+      <text x="295" y="141">테슬라</text>
+      <text x="509" y="141" class="key">김민수</text>
     </g>
   </g>
 </svg>

@@ -4,7 +4,8 @@
 
 | 파일 | 사용 위치 | 출처·설명 |
 | --- | --- | --- |
-| [used-car-bottom-up.svg](./used-car-bottom-up.svg) | 1.1 하향식 개발 | 차량·회원 테이블에서 시작해 Service와 Repository로 목록을 조회하고 GET /cars에 연결하는 상향식 개발 예시 |
+| [cars-test-review.svg](./cars-test-review.svg) | 1.1 테스트 자동화 | GET /cars의 호출 순서와 같은 동작을 확인하는 API 테스트 및 유닛 테스트 세 개 |
+| [used-car-bottom-up.svg](./used-car-bottom-up.svg) | 1.2 하향식 개발 | DB 스키마를 정의하고 GET /cars를 구현한 뒤 기획자와 의논해 소유자 이름을 추가하는 상향식 개발 예시 |
 | [used-car-bottom-up-en.svg](./used-car-bottom-up-en.svg) | 영어판 1.1 Top-Down Development | 중고차 조회 API 구현 순서의 영문 도식 |
 | [github-projects-en.svg](./github-projects-en.svg) | 영어판 2.2 Task Management | 실제 GitHub Projects 보드에 보이는 카드 아홉 장의 제목과 라벨을 영어로 옮긴 그림 |
 | [unified-ai-workspace.svg](./unified-ai-workspace.svg) | 2.5 개발 환경 — 저장소와 작업 공간 | 앱과 백엔드의 작업 공간을 분리한 사례와, 한 에이전트가 함께 다루도록 통합하는 개선안의 비교 도식 |
